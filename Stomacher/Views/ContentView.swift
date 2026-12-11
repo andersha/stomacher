@@ -422,9 +422,9 @@ private struct HelpOverlayView: View {
 
                         HelpSection(title: "Toppknapper") {
                             HelpItem(systemImage: "minus.magnifyingglass", title: "Zoom", text: "Bruk minus, pluss og 100 % for å zoome arbeidsflaten. Du kan også klype på lerretet.")
-                            HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil fem steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
+                            HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil 30 steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
                             HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Starter et nytt mønster. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
-                            HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling.")
+                            HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
                             HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Fra annet sted åpner en .stom-fil via filvelgeren.")
                         }
 
@@ -454,10 +454,10 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "scissors", title: "Klipp ut", text: "Kopierer markeringen og fjerner de markerte rutene fra mønsteret.")
                             HelpItem(systemImage: "doc.on.clipboard", title: "Lim inn", text: "Setter inn kopierte ruter ved siste berørte rute, eller omtrent midt på arbeidsflaten hvis ingen rute er valgt.")
                             HelpItem(systemImage: "arrow.up.and.down.and.arrow.left.and.right", title: "Flytt markering", text: "Dra de markerte rutene med finger eller Apple Pencil dit du vil ha dem. Innholdet følger med, og i motsetning til hoved-flyttingen påvirker dette bare markeringen, ikke hele mønsteret.")
-                            HelpItem(systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right", title: "Speil horisontalt", text: "Speiler markeringen fra venstre til høyre innenfor markeringens yttergrenser.")
-                            HelpItem(systemImage: "arrow.up.and.down.righttriangle.up.righttriangle.down", title: "Speil vertikalt", text: "Speiler markeringen opp og ned innenfor markeringens yttergrenser.")
-                            HelpItem(systemImage: "rotate.right", title: "Roter 90°", text: "Roterer de markerte, utfylte rutene 90 grader med klokken.")
-                            HelpItem(systemImage: "square.grid.2x2", title: "Lag kvadrat av 1/4", text: "Bruker markert kvart mønster som utgangspunkt og speiler det til et fullt kvadrat.")
+                            HelpItem(systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right", title: "Speil horisontalt", text: "Speiler markeringen fra venstre til høyre innenfor markeringens yttergrenser. Ruter som havner utenfor ytterkanten, tas ikke med.")
+                            HelpItem(systemImage: "arrow.up.and.down.righttriangle.up.righttriangle.down", title: "Speil vertikalt", text: "Speiler markeringen opp og ned innenfor markeringens yttergrenser. Ruter som havner utenfor ytterkanten, tas ikke med.")
+                            HelpItem(systemImage: "rotate.right", title: "Roter 90°", text: "Roterer de markerte, utfylte rutene 90 grader med klokken. Ruter som havner utenfor ytterkanten, tas ikke med.")
+                            HelpItem(systemImage: "square.grid.2x2", title: "Lag kvadrat av 1/4", text: "Bruker markert kvart mønster som utgangspunkt og speiler det til et fullt kvadrat. Ruter som havner utenfor ytterkanten, tas ikke med.")
                             HelpItem(systemImage: "xmark.circle", title: "Fjern markering", text: "Tømmer markeringen uten å slette rutene i mønsteret.")
                         }
 

@@ -15,13 +15,13 @@ SwiftUI-app for å tegne bringeduk-mønstre på et rutenett. Appen kjører på i
 - Fyll inn fyller et lukket område og ber om bekreftelse når over 100 ruter endres.
 - Egen ytterkant for mønsteret, tegnet for hånd eller funnet automatisk fra de tegnede rutene. Uten ytterkant brukes hele rutenettet.
 - Skjul ubrukt område utenfor ytterkanten i arbeidsflaten og PDF-eksport.
-- Angre og gjør om (inntil fem steg).
+- Angre og gjør om (inntil 30 steg).
 - Apple Pencil-modus der bare pennen redigerer, mens finger brukes til flytting og klyp-zoom. Double-tap på pennen bytter mellom tegn og visk.
 
 ### Markering og generering
 - Marker med rektangel som standard, eller bytt til enkeltruter.
 - Kopier, klipp ut, lim inn og dra markeringen til et nytt sted.
-- Speil horisontalt/vertikalt, roter 90 grader og bygg et fullt kvadrat fra markert 1/4.
+- Speil horisontalt/vertikalt, roter 90 grader og bygg et fullt kvadrat fra markert 1/4. Ruter som havner utenfor ytterkanten, tas ikke med.
 - Generer fra markering: speil til par, roter til rosett og fliselegg med valgfri speiling av annenhver kolonne eller rad.
 
 ### Farger
@@ -37,7 +37,7 @@ SwiftUI-app for å tegne bringeduk-mønstre på et rutenett. Appen kjører på i
 ### Filer og utskrift
 - Lagre, Lagre som, Send til og Åpne `.stom`-filer (JSON), med dokumentliste og forhåndsvisning.
 - Filer lagres i appens iCloud Drive-mappe når iCloud er tilgjengelig, ellers lokalt i `Documents/Stomacher`.
-- Autosave hvert annet minutt: ved ulagrede endringer skrives en sikkerhetskopi til `autosave.stom` i samme mappe.
+- Autosave hvert annet minutt ved ulagrede endringer: rett til filen når mønsteret har et lagringssted, ellers en sikkerhetskopi til `autosave.stom`.
 - PDF-eksport med forside, fargekart, symbolforklaring, oversikt og sideinndelt mønsterrutenett.
 
 Appen har også en innebygd hjelpeside (spørsmålstegnet øverst) som beskriver alle verktøyene.

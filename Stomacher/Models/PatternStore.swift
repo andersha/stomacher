@@ -113,7 +113,9 @@ final class PatternStore: ObservableObject {
 
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
-    private let maximumHistoryDepth = 5
+    // ponytail: hvert steg er en full kopi av dokumentet; 30 steg holder minnet nede.
+    // Bytt til diff-baserte steg hvis det trengs mye lengre historikk.
+    private let maximumHistoryDepth = 30
     private static let applePencilEditingKey = "no.abrahamsen.stomacher.usesApplePencilForEditing"
     private static let autolockEnabledKey = "no.abrahamsen.stomacher.isAutolockEnabled"
     private let customPalettesKey = "no.abrahamsen.stomacher.customPalettes"
@@ -571,7 +573,7 @@ final class PatternStore: ObservableObject {
             let dx = coordinate.x - bounds.minX
             let dy = coordinate.y - bounds.minY
             let target = GridCoordinate(x: bounds.minX + bounds.height - 1 - dy, y: bounds.minY + dx)
-            guard contains(target) else { continue }
+            guard contains(target), isWithinPatternArea(target) else { continue }
             document.cells[target] = swatchID
             newSelection.insert(target)
         }
@@ -599,7 +601,7 @@ final class PatternStore: ObservableObject {
                 GridCoordinate(x: bounds.minX + (bounds.width * 2 - 1 - dx), y: bounds.minY + (bounds.height * 2 - 1 - dy))
             ]
 
-            for target in targets where contains(target) {
+            for target in targets where contains(target) && isWithinPatternArea(target) {
                 document.cells[target] = swatchID
                 newSelection.insert(target)
             }
@@ -809,8 +811,17 @@ final class PatternStore: ObservableObject {
         return url
     }
 
-    func writeAutosaveCopyIfNeeded() throws {
+    /// Lagrer rett til dokumentets fil når det har et lagringssted. Ellers
+    /// skrives en sikkerhetskopi til `autosave.stom`.
+    func autosaveIfNeeded() throws {
         guard hasUnsavedChanges else { return }
+
+        if let currentDocumentURL {
+            logger.info("Autosaving to document: \(currentDocumentURL.path, privacy: .public)")
+            try writeDocument(to: currentDocumentURL)
+            markSaved(message: "Autosave lagret")
+            return
+        }
 
         let directory = try defaultExportDirectory().url
         let url = directory.appendingPathComponent("autosave.stom")
@@ -838,7 +849,7 @@ final class PatternStore: ObservableObject {
 
     private func runAutosave() {
         do {
-            try writeAutosaveCopyIfNeeded()
+            try autosaveIfNeeded()
         } catch {
             statusMessage = "Autosave feilet: \(error.localizedDescription)"
         }
@@ -961,7 +972,7 @@ final class PatternStore: ObservableObject {
         var newSelection = Set<GridCoordinate>()
         for (coordinate, swatchID) in snapshot {
             let target = transform(coordinate, bounds)
-            guard contains(target) else { continue }
+            guard contains(target), isWithinPatternArea(target) else { continue }
             document.cells[target] = swatchID
             newSelection.insert(target)
         }

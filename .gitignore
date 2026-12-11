@@ -6,3 +6,5 @@ xcuserdata/
 build/
 release.env
 *.p8
+eksempler/
+.claude/
