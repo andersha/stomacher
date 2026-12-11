@@ -876,6 +876,23 @@ final class PatternStore: ObservableObject {
         resetHistory()
     }
 
+    /// Innebygde eksempelmønstre i app-pakken (Stomacher/Examples, lages av lag_eksempler.py).
+    static let exampleNames = ["Første bringeduk", "Åttebladrose", "Kryss og roser", "Belteborde", "Kors og rombe"]
+
+    static var exampleURLs: [URL] {
+        exampleNames.compactMap { Bundle.main.url(forResource: $0, withExtension: "stom") }
+    }
+
+    /// Åpner et eksempel som et nytt, ulagret mønster, så originalen i app-pakken aldri skrives over.
+    func loadExample(url: URL) throws {
+        try load(url: url)
+        document.id = UUID()
+        document.createdAt = Date()
+        document.updatedAt = Date()
+        currentDocumentURL = nil
+        statusMessage = "Åpnet eksempelet \(document.title). Lagre for å beholde endringer."
+    }
+
     func newDocument() {
         document = PatternDocument()
         normalizeCurrentPalette()

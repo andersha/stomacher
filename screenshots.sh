@@ -2,7 +2,7 @@
 # Lag App Store-skjermbilder i simulatorene App Store Connect krever.
 #
 # Bruk: ./screenshots.sh [mønster.stom ...]
-#   Uten argumenter brukes alle .stom-filer i eksempler/.
+#   Uten argumenter brukes de innebygde eksemplene i Stomacher/Examples/.
 #   Tre skjermbilder per mønster per enhet (oversikt, med sidepanel, nærbilde), pluss hjelpesiden.
 #   App Store tillater maks 10 per enhet; velg de beste.
 #
@@ -18,8 +18,8 @@ IFS=';' read -r -a DEVICES <<< "${DEVICES:-iPad Pro 13-inch (M5);iPhone 18 Pro M
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 
-if [ $# -gt 0 ]; then PATTERNS=("$@"); else PATTERNS=(eksempler/*.stom); fi
-[ -f "${PATTERNS[0]}" ] || { echo "Fant ingen .stom-filer. Legg mønstre i eksempler/ eller gi stier som argumenter."; exit 1; }
+if [ $# -gt 0 ]; then PATTERNS=("$@"); else PATTERNS=(Stomacher/Examples/*.stom); fi
+[ -f "${PATTERNS[0]}" ] || { echo "Fant ingen .stom-filer. Kjør ./lag_eksempler.py eller gi stier som argumenter."; exit 1; }
 
 command -v xcodegen >/dev/null || { echo "Fant ikke xcodegen. Installer med: brew install xcodegen"; exit 1; }
 xcodegen generate --quiet

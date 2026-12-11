@@ -8,6 +8,7 @@ private let logger = Logger(subsystem: "no.abrahamsen.stomacher", category: "Fil
 
 private enum PendingOpenAction {
     case file(URL)
+    case example(URL)
     case importer
 }
 
@@ -219,6 +220,11 @@ struct ContentView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                     requestOpenFile(at: url)
                 }
+            }, onOpenExample: { url in
+                showingDocumentBrowser = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    requestOpen(.example(url))
+                }
             }, onOpenFromOtherLocation: {
                 showingDocumentBrowser = false
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
@@ -338,6 +344,12 @@ struct ContentView: View {
         switch action {
         case .file(let url):
             openFile(at: url)
+        case .example(let url):
+            do {
+                try store.loadExample(url: url)
+            } catch {
+                store.statusMessage = "Kunne ikke åpne eksempelet: \(error.localizedDescription)"
+            }
         case .importer:
             showingImporter = true
         }
@@ -482,6 +494,7 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Velg Ny bringeduk for et tomt mønster, eller Nytt belte med samme farger for et langt, smalt rutenett (400 × 20) med samme palett og teknikk som mønsteret du står i. Utklippstavlen beholdes ved nytt belte: kopier et motiv fra bringeduken først, lag beltet, og lim inn. Bruk så Fliselegg for å gjenta motivet langs beltet. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
                             HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt og når du går ut av appen: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
                             HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Fra annet sted åpner en .stom-fil via filvelgeren.")
+                            HelpItem(systemImage: "sparkles", title: "Eksempler", text: "Nederst i Åpne ligger ferdige eksempelmønstre: Første bringeduk (lite og enkelt), Åttebladrose, Kryss og roser, Belteborde og Kors og rombe i korssting. Et eksempel åpnes som et nytt, ulagret mønster som du kan endre fritt. Trykk Lagre for å beholde din versjon; originalen endres aldri.")
                         }
 
                         HelpSection(title: "Dokument") {
@@ -2295,6 +2308,7 @@ private struct DocumentListItem: Identifiable {
 private struct DocumentListView: View {
     @ObservedObject var store: PatternStore
     var onOpenFile: (URL) -> Void
+    var onOpenExample: (URL) -> Void
     var onOpenFromOtherLocation: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -2304,46 +2318,61 @@ private struct DocumentListView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if files.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "doc")
-                            .font(.system(size: 48))
-                            .foregroundStyle(.tertiary)
-                        Text("Ingen lagrede mønstre")
-                            .font(.headline)
-                        Text("Lagrede mønstre vises her.")
+            List {
+                Section("Lagrede mønstre") {
+                    if files.isEmpty {
+                        Text("Ingen lagrede mønstre ennå. Lagrede mønstre vises her.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    List {
-                        ForEach(files) { file in
-                            Button {
-                                openFile(file)
-                            } label: {
-                                HStack(spacing: 12) {
-                                    VStack(alignment: .leading, spacing: 3) {
-                                        Text(file.displayName)
-                                            .foregroundStyle(.primary)
-                                        Text(file.modifiedAt, style: .relative)
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Spacer(minLength: 0)
-                                    PatternThumbnail(url: file.url)
+                    ForEach(files) { file in
+                        Button {
+                            openFile(file)
+                        } label: {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(file.displayName)
+                                        .foregroundStyle(.primary)
+                                    Text(file.modifiedAt, style: .relative)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
                                 }
+                                Spacer(minLength: 0)
+                                PatternThumbnail(url: file.url)
                             }
-                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                Button(role: .destructive) {
-                                    pendingDelete = file
-                                } label: {
-                                    Label("Slett", systemImage: "trash")
-                                }
+                        }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button(role: .destructive) {
+                                pendingDelete = file
+                            } label: {
+                                Label("Slett", systemImage: "trash")
                             }
                         }
                     }
+                }
+
+                Section {
+                    ForEach(PatternStore.exampleURLs, id: \.self) { url in
+                        Button {
+                            onOpenExample(url)
+                        } label: {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(url.deletingPathExtension().lastPathComponent)
+                                        .foregroundStyle(.primary)
+                                    Text("Åpnes som nytt mønster")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 0)
+                                PatternThumbnail(url: url)
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Eksempler")
+                } footer: {
+                    Text("Egne tegninger av tradisjonelle motiver som åttebladrose, kryss og romber. Originalen endres ikke; lagre for å beholde din versjon.")
                 }
             }
             .navigationTitle("Bringeduk")
