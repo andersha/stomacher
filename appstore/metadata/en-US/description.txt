@@ -1,0 +1,33 @@
+Bringeduk is a drawing board for stomachers (bringeduk) for Norwegian bunad, beadwork and cross-stitch. Draw your pattern cell by cell on a large grid, build symmetric motifs in seconds and print a clear chart to stitch from.
+
+The app's interface is in Norwegian.
+
+DRAW ON A GRID
+• Large canvas with zoom and adjustable guide lines
+• Choose a technique: beads, cross-stitch or satin stitch
+• Draw, fill, erase and pick colours with an eyedropper
+• Apple Pencil mode: the pencil draws, your finger pans and zooms
+• Undo and redo
+
+SYMMETRY AND MOTIFS
+• Select, copy, cut and move parts of the pattern
+• Mirror, rotate and build a full square from one quarter
+• Create pairs, rosettes and tiled borders from one selection
+• Draw the stomacher outline, or let the app find it
+
+COLOURS
+• Palettes with symbols for printing
+• Make your own palettes and search DMC colours
+• Replace one colour with another across the whole pattern
+
+STITCH FROM THE PATTERN
+• Lock the pattern against changes
+• Stitch mode shows the next cell and greys out what you have done
+• Progress is saved in the file, so you can pick up where you left off
+
+SAVE AND PRINT
+• Patterns are saved to iCloud Drive and can be shared as files
+• Automatic saving, so you don't lose work
+• PDF with cover page, colour chart, symbol key and paged grid
+
+The app collects no data and shows no ads.

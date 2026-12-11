@@ -47,7 +47,8 @@ Appen har også en innebygd hjelpeside (spørsmålstegnet øverst) som beskriver
 - `Stomacher/Views`: SwiftUI-visninger (inspektør, lerret, hjelp, dokumentliste).
 - `Stomacher/Models`: dokumentmodell, `.stom`-format, appstate (`PatternStore`), paletter og mønstergenerering.
 - `Stomacher/Export`: PDF-eksport.
-- `eksempler/`: eksempelmønstre.
+- `eksempler/`: eksempelmønstre (ikke i git), brukes av `screenshots.sh`.
+- `appstore/`: materiale til App Store-siden.
 
 ## Bygg
 
@@ -60,6 +61,10 @@ open Stomacher.xcodeproj
 ```
 
 For å kjøre på iPad trengs et utviklerteam med iCloud-tilgang (se `Stomacher/Stomacher.entitlements`).
+
+## App Store
+
+Tekster, personvernerklæring, sjekkliste og skjermbilder ligger i `appstore/` (se `appstore/README.md`). `./screenshots.sh` lager skjermbildene i iPad- og iPhone-simulator.
 
 ## TestFlight
 

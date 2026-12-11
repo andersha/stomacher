@@ -20,6 +20,8 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store: PatternStore
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
+    // På iPhone vises bare én kolonne; start på lerretet, med tilbakeknapp til panelet.
+    @State private var compactColumn: NavigationSplitViewColumn = .detail
     @State private var shareFile: ShareFile?
     @State private var showingDocumentBrowser = false
     @State private var showingImporter = false
@@ -35,7 +37,7 @@ struct ContentView: View {
     }
 
     var body: some View {
-        NavigationSplitView(columnVisibility: $columnVisibility) {
+        NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $compactColumn) {
             NavigationStack {
                 InspectorView(
                     store: store,
@@ -224,6 +226,25 @@ struct ContentView: View {
             syncReplaceColors()
             store.startAutosave()
             updateIdleTimer(for: scenePhase)
+            #if DEBUG
+            // Brukes av screenshots.sh: -screenshotFile <sti> åpner et mønster, -screenshotZoom <tall> zoomer,
+            // -screenshotSidebar YES/NO viser eller skjuler sidepanelet, -screenshotHelp YES viser hjelpen.
+            let defaults = UserDefaults.standard
+            if let path = defaults.string(forKey: "screenshotFile") {
+                openFile(at: URL(fileURLWithPath: path))
+            }
+            if defaults.double(forKey: "screenshotZoom") > 0 {
+                store.zoom = min(2.4, max(0.45, defaults.double(forKey: "screenshotZoom")))
+            }
+            if defaults.object(forKey: "screenshotSidebar") != nil {
+                let showSidebar = defaults.bool(forKey: "screenshotSidebar")
+                columnVisibility = showSidebar ? .all : .detailOnly
+                compactColumn = showSidebar ? .sidebar : .detail
+            }
+            if UserDefaults.standard.bool(forKey: "screenshotHelp") {
+                showingHelp = true
+            }
+            #endif
         }
         .onDisappear {
             store.stopAutosave()
@@ -237,6 +258,10 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) { _, newPhase in
             updateIdleTimer(for: newPhase)
+            // iOS kan avslutte appen i bakgrunnen uten varsel; lagre før det.
+            if newPhase == .background {
+                store.runAutosave()
+            }
         }
         .onOpenURL { url in
             requestOpenFile(at: url)
@@ -247,6 +272,7 @@ struct ContentView: View {
         store.startSewing(from: startCorner)
         if store.document.sewingProgress != nil {
             columnVisibility = .detailOnly
+            compactColumn = .detail
         }
     }
 
@@ -254,6 +280,7 @@ struct ContentView: View {
         store.resumeSewing()
         if store.document.sewingProgress != nil {
             columnVisibility = .detailOnly
+            compactColumn = .detail
         }
     }
 
@@ -421,11 +448,12 @@ private struct HelpOverlayView: View {
                         }
 
                         HelpSection(title: "Toppknapper") {
+                            HelpItem(systemImage: "sidebar.left", title: "Sidepanel", text: "Viser eller skjuler panelet med dokument, verktøy, farger, sying og utskrift. På iPhone åpner appen på arbeidsflaten, og pilen øverst til venstre tar deg til panelet.")
                             HelpItem(systemImage: "minus.magnifyingglass", title: "Zoom", text: "Bruk minus, pluss og 100 % for å zoome arbeidsflaten. Du kan også klype på lerretet.")
                             HelpItem(systemImage: "xmark.circle", title: "Fjern markering", text: "Vises ved siden av zoom når noe er markert. Tømmer markeringen uten å endre rutene i mønsteret.")
                             HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil 30 steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
                             HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Starter et nytt mønster. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
-                            HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
+                            HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt og når du går ut av appen: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
                             HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Fra annet sted åpner en .stom-fil via filvelgeren.")
                         }
 

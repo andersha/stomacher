@@ -854,7 +854,7 @@ final class PatternStore: ObservableObject {
         autosaveTask = nil
     }
 
-    private func runAutosave() {
+    func runAutosave() {
         do {
             try autosaveIfNeeded()
         } catch {
