@@ -8,8 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		049932F6D87001A8FBDEF44D /* DrawInputOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4621BFE7120062A05A2F1376 /* DrawInputOverlay.swift */; };
+		06E0B928120B466E57FBC442 /* Stjerne i korssting med skrå bunn.stom in Resources */ = {isa = PBXBuildFile; fileRef = 14331D6E20F1FB3E29CBEE67 /* Stjerne i korssting med skrå bunn.stom */; };
+		19324460D3F9760958B3DA50 /* Stjerneruter med skrå bunn.stom in Resources */ = {isa = PBXBuildFile; fileRef = F97817BAE9504A6C2BBF1754 /* Stjerneruter med skrå bunn.stom */; };
 		4574EFFE0C7BFB4540D68913 /* PatternTechnique.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AF11CD06894E9AABACBC18 /* PatternTechnique.swift */; };
 		541C8F98452F5686F84181CB /* PencilDoubleTapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52DAA1BFB8D2D28DD6218576 /* PencilDoubleTapView.swift */; };
+		5445D11F594230EE0BDCDA35 /* Belte til Stjerneruter.stom in Resources */ = {isa = PBXBuildFile; fileRef = C7A445CCFB303611CB2AEF61 /* Belte til Stjerneruter.stom */; };
 		668845BD11DF8D0F7C946343 /* PatternStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F370D9D00BE5093C10827A31 /* PatternStore.swift */; };
 		871CB3F650312EEBB067550D /* Første bringeduk.stom in Resources */ = {isa = PBXBuildFile; fileRef = 0ED8AD30353211A0A314B0B0 /* Første bringeduk.stom */; };
 		8A33EF87372DD56CB4B54035 /* PatternDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */; };
@@ -29,6 +32,7 @@
 
 /* Begin PBXFileReference section */
 		0ED8AD30353211A0A314B0B0 /* Første bringeduk.stom */ = {isa = PBXFileReference; path = "Første bringeduk.stom"; sourceTree = "<group>"; };
+		14331D6E20F1FB3E29CBEE67 /* Stjerne i korssting med skrå bunn.stom */ = {isa = PBXFileReference; path = "Stjerne i korssting med skrå bunn.stom"; sourceTree = "<group>"; };
 		1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternDocument.swift; sourceTree = "<group>"; };
 		1DD01A4055D53FD7358793C6 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		2E26F53636EC1A16683DBBF6 /* PatternCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternCanvasView.swift; sourceTree = "<group>"; };
@@ -44,11 +48,13 @@
 		9BA3692E7A35E522A2DDB254 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A45C23ED53CDCDFCB76A50D1 /* Stomacher.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Stomacher.entitlements; sourceTree = "<group>"; };
 		BAB4BE746791E84EDBC4F5E9 /* PatternPDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternPDFExporter.swift; sourceTree = "<group>"; };
+		C7A445CCFB303611CB2AEF61 /* Belte til Stjerneruter.stom */ = {isa = PBXFileReference; path = "Belte til Stjerneruter.stom"; sourceTree = "<group>"; };
 		C921372EFE54B24B5F23F526 /* Åttebladrose.stom */ = {isa = PBXFileReference; path = "Åttebladrose.stom"; sourceTree = "<group>"; };
 		D48E0EACBDAE287F1F8FC424 /* PatternGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternGenerator.swift; sourceTree = "<group>"; };
 		F370D9D00BE5093C10827A31 /* PatternStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternStore.swift; sourceTree = "<group>"; };
 		F42777719E6013B3F6E26FC3 /* Belteborde.stom */ = {isa = PBXFileReference; path = Belteborde.stom; sourceTree = "<group>"; };
 		F8AF11CD06894E9AABACBC18 /* PatternTechnique.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternTechnique.swift; sourceTree = "<group>"; };
+		F97817BAE9504A6C2BBF1754 /* Stjerneruter med skrå bunn.stom */ = {isa = PBXFileReference; path = "Stjerneruter med skrå bunn.stom"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -63,10 +69,13 @@
 		7C9C03CFA1E5B3A943C69469 /* Examples */ = {
 			isa = PBXGroup;
 			children = (
+				C7A445CCFB303611CB2AEF61 /* Belte til Stjerneruter.stom */,
 				F42777719E6013B3F6E26FC3 /* Belteborde.stom */,
 				0ED8AD30353211A0A314B0B0 /* Første bringeduk.stom */,
 				7FFAF84C5B8FBFDEFD27C73D /* Kors og rombe.stom */,
 				4BBEDA6DD99AD6961CE2B7DC /* Kryss og roser.stom */,
+				14331D6E20F1FB3E29CBEE67 /* Stjerne i korssting med skrå bunn.stom */,
+				F97817BAE9504A6C2BBF1754 /* Stjerneruter med skrå bunn.stom */,
 				C921372EFE54B24B5F23F526 /* Åttebladrose.stom */,
 			);
 			path = Examples;
@@ -187,11 +196,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				AF3BD1CB2E8BD50ADABAF2D8 /* Assets.xcassets in Resources */,
+				5445D11F594230EE0BDCDA35 /* Belte til Stjerneruter.stom in Resources */,
 				E23D630E905B7E752F7346B2 /* Belteborde.stom in Resources */,
 				871CB3F650312EEBB067550D /* Første bringeduk.stom in Resources */,
 				A438A3DCC93F11C337C01A9A /* Kors og rombe.stom in Resources */,
 				BB49884AC47DCED78B21EB91 /* Kryss og roser.stom in Resources */,
 				E5FA3FD45B62D7EF92E0263A /* PrivacyInfo.xcprivacy in Resources */,
+				06E0B928120B466E57FBC442 /* Stjerne i korssting med skrå bunn.stom in Resources */,
+				19324460D3F9760958B3DA50 /* Stjerneruter med skrå bunn.stom in Resources */,
 				F88A381E43802FFD4780D8B2 /* Åttebladrose.stom in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

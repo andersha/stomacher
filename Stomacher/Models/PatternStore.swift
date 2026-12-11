@@ -877,7 +877,7 @@ final class PatternStore: ObservableObject {
     }
 
     /// Innebygde eksempelmønstre i app-pakken (Stomacher/Examples, lages av lag_eksempler.py).
-    static let exampleNames = ["Første bringeduk", "Åttebladrose", "Kryss og roser", "Belteborde", "Kors og rombe"]
+    static let exampleNames = ["Første bringeduk", "Stjerneruter med skrå bunn", "Belte til Stjerneruter", "Stjerne i korssting med skrå bunn", "Åttebladrose", "Kryss og roser", "Belteborde", "Kors og rombe"]
 
     static var exampleURLs: [URL] {
         exampleNames.compactMap { Bundle.main.url(forResource: $0, withExtension: "stom") }
