@@ -25,7 +25,7 @@ struct DrawInputOverlay: UIViewRepresentable {
     var cellSize: CGFloat
     var isEnabled: Bool
     var usesApplePencilOnly: Bool
-    /// Kalles med punktet i vinduet når én finger trykker kort. `nil` slår trykket av.
+    /// Kalles med punktet i arbeidsflatens koordinater når én finger trykker kort. `nil` slår trykket av.
     var onFingerTap: ((CGPoint) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
@@ -157,7 +157,7 @@ struct DrawInputOverlay: UIViewRepresentable {
 
         @objc func handleFingerTap(_ recognizer: UITapGestureRecognizer) {
             guard recognizer.state == .ended else { return }
-            onFingerTap?(recognizer.location(in: nil))
+            onFingerTap?(recognizer.location(in: recognizer.view))
         }
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {

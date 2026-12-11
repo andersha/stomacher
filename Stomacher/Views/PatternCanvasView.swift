@@ -49,6 +49,12 @@ struct PatternCanvasView: View {
                 )
                 .frame(width: canvasSize.width, height: canvasSize.height)
 
+                // Ligger i samme koordinatsystem som trykket, så ringen havner under fingeren.
+                if let toolWheelPoint, isToolWheelAvailable {
+                    ToolWheelView(store: store, center: toolWheelPoint, close: { self.toolWheelPoint = nil })
+                        .frame(width: canvasSize.width, height: canvasSize.height)
+                }
+
                 SewingAutoScrollView(
                     coordinate: store.sewingCurrentCoordinate,
                     cellSize: cellSize,
@@ -61,19 +67,6 @@ struct PatternCanvasView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(workspaceBackground)
-        .overlay {
-            if let toolWheelPoint, isToolWheelAvailable {
-                GeometryReader { geometry in
-                    let frame = geometry.frame(in: .global)
-                    ToolWheelView(
-                        store: store,
-                        center: CGPoint(x: toolWheelPoint.x - frame.minX, y: toolWheelPoint.y - frame.minY),
-                        bounds: geometry.size,
-                        close: { self.toolWheelPoint = nil }
-                    )
-                }
-            }
-        }
         .onChange(of: isToolWheelAvailable) { toolWheelPoint = nil }
         .simultaneousGesture(
             MagnificationGesture()
@@ -231,7 +224,6 @@ struct PatternCanvasView: View {
 private struct ToolWheelView: View {
     @ObservedObject var store: PatternStore
     var center: CGPoint
-    var bounds: CGSize
     var close: () -> Void
 
     private let radius: CGFloat = 64
@@ -257,27 +249,17 @@ private struct ToolWheelView: View {
         ]
     }
 
-    /// Flytter ringen inn fra kantene så ingen knapper havner utenfor skjermen.
-    private var clampedCenter: CGPoint {
-        let margin = radius + buttonSize / 2 + 4
-        return CGPoint(
-            x: min(max(center.x, margin), max(margin, bounds.width - margin)),
-            y: min(max(center.y, margin), max(margin, bounds.height - margin))
-        )
-    }
-
     var body: some View {
         let items = items
-        let wheelCenter = clampedCenter
+        let wheelCenter = center
         ZStack {
             Color.clear
                 .contentShape(Rectangle())
                 .onTapGesture(perform: close)
 
             Circle()
-                .fill(.ultraThinMaterial)
+                .fill(Color.primary.opacity(0.06))
                 .frame(width: (radius + buttonSize / 2 + 6) * 2, height: (radius + buttonSize / 2 + 6) * 2)
-                .shadow(radius: 6)
                 .position(wheelCenter)
                 .allowsHitTesting(false)
 
@@ -292,7 +274,8 @@ private struct ToolWheelView: View {
                         .font(.system(size: 19, weight: .medium))
                         .frame(width: buttonSize, height: buttonSize)
                         .foregroundStyle(item.isSelected ? Color.white : Color.primary)
-                        .background(Circle().fill(item.isSelected ? Color.accentColor : Color(uiColor: .systemBackground)))
+                        .background(Circle().fill(item.isSelected ? Color.accentColor.opacity(0.8) : Color(uiColor: .systemBackground).opacity(0.55)))
+                        .overlay(Circle().stroke(Color.primary.opacity(0.15), lineWidth: 1))
                 }
                 .buttonStyle(.plain)
                 .disabled(!item.isEnabled)
