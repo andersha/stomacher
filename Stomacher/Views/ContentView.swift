@@ -422,6 +422,7 @@ private struct HelpOverlayView: View {
 
                         HelpSection(title: "Toppknapper") {
                             HelpItem(systemImage: "minus.magnifyingglass", title: "Zoom", text: "Bruk minus, pluss og 100 % for å zoome arbeidsflaten. Du kan også klype på lerretet.")
+                            HelpItem(systemImage: "xmark.circle", title: "Fjern markering", text: "Vises ved siden av zoom når noe er markert. Tømmer markeringen uten å endre rutene i mønsteret.")
                             HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil 30 steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
                             HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Starter et nytt mønster. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
                             HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
@@ -2085,6 +2086,17 @@ private struct ZoomControls: View {
                 Label("Zoom inn", systemImage: "plus.magnifyingglass")
             }
             .labelStyle(.iconOnly)
+
+            if !store.selection.isEmpty {
+                Button {
+                    store.clearSelection()
+                } label: {
+                    Label("Fjern markering", systemImage: "xmark.circle")
+                }
+                .labelStyle(.iconOnly)
+                .accessibilityLabel("Fjern markering")
+                .help("Fjern markering")
+            }
         }
     }
 }
