@@ -7,6 +7,7 @@ struct PatternCanvasView: View {
     @State private var pinchStartZoom: CGFloat?
     @State private var liveZoomScale: CGFloat = 1
     @State private var isPinching = false
+    @State private var toolWheelPoint: CGPoint?
 
     private var baseCellSize: CGFloat { 18 }
     private var cellSize: CGFloat { baseCellSize * store.zoom }
@@ -43,7 +44,8 @@ struct PatternCanvasView: View {
                     store: store,
                     cellSize: cellSize,
                     isEnabled: isDrawInputEnabled,
-                    usesApplePencilOnly: usesPencilOnlyInput
+                    usesApplePencilOnly: usesPencilOnlyInput,
+                    onFingerTap: isToolWheelAvailable ? { toolWheelPoint = $0 } : nil
                 )
                 .frame(width: canvasSize.width, height: canvasSize.height)
 
@@ -59,6 +61,20 @@ struct PatternCanvasView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(workspaceBackground)
+        .overlay {
+            if let toolWheelPoint, isToolWheelAvailable {
+                GeometryReader { geometry in
+                    let frame = geometry.frame(in: .global)
+                    ToolWheelView(
+                        store: store,
+                        center: CGPoint(x: toolWheelPoint.x - frame.minX, y: toolWheelPoint.y - frame.minY),
+                        bounds: geometry.size,
+                        close: { self.toolWheelPoint = nil }
+                    )
+                }
+            }
+        }
+        .onChange(of: isToolWheelAvailable) { toolWheelPoint = nil }
         .simultaneousGesture(
             MagnificationGesture()
                 .onChanged { value in
@@ -93,6 +109,10 @@ struct PatternCanvasView: View {
         }
 
         return store.tool != .hand || store.moveMode == .pattern
+    }
+
+    private var isToolWheelAvailable: Bool {
+        supportsApplePencilEditing && store.usesApplePencilForEditing && store.usesFingerToolWheel && !store.document.isProtected
     }
 
     private var usesPencilOnlyInput: Bool {
@@ -203,6 +223,84 @@ struct PatternCanvasView: View {
 
     private func cellRect(_ coordinate: GridCoordinate) -> CGRect {
         CGRect(x: CGFloat(coordinate.x) * cellSize, y: CGFloat(coordinate.y) * cellSize, width: cellSize, height: cellSize)
+    }
+}
+
+/// Liten ring med de mest brukte verktøyene rundt et fingertrykk (Pencil-modus).
+/// Lukkes ved valg eller trykk utenfor ringen.
+private struct ToolWheelView: View {
+    @ObservedObject var store: PatternStore
+    var center: CGPoint
+    var bounds: CGSize
+    var close: () -> Void
+
+    private let radius: CGFloat = 64
+    private let buttonSize: CGFloat = 46
+    private static let tools: [CanvasTool] = [.paint, .erase, .fill, .select, .pipette]
+
+    private struct Item {
+        var title: String
+        var systemImage: String
+        var isSelected: Bool
+        var isEnabled: Bool
+        var action: () -> Void
+    }
+
+    private var items: [Item] {
+        Self.tools.map { tool in
+            Item(title: tool.title, systemImage: tool.systemImage, isSelected: store.tool == tool, isEnabled: true) {
+                store.tool = tool
+            }
+        } + [
+            Item(title: "Angre", systemImage: "arrow.uturn.backward", isSelected: false, isEnabled: store.canUndo) { store.undo() },
+            Item(title: "Gjør om", systemImage: "arrow.uturn.forward", isSelected: false, isEnabled: store.canRedo) { store.redo() }
+        ]
+    }
+
+    /// Flytter ringen inn fra kantene så ingen knapper havner utenfor skjermen.
+    private var clampedCenter: CGPoint {
+        let margin = radius + buttonSize / 2 + 4
+        return CGPoint(
+            x: min(max(center.x, margin), max(margin, bounds.width - margin)),
+            y: min(max(center.y, margin), max(margin, bounds.height - margin))
+        )
+    }
+
+    var body: some View {
+        let items = items
+        let wheelCenter = clampedCenter
+        ZStack {
+            Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture(perform: close)
+
+            Circle()
+                .fill(.ultraThinMaterial)
+                .frame(width: (radius + buttonSize / 2 + 6) * 2, height: (radius + buttonSize / 2 + 6) * 2)
+                .shadow(radius: 6)
+                .position(wheelCenter)
+                .allowsHitTesting(false)
+
+            ForEach(items.indices, id: \.self) { index in
+                let item = items[index]
+                let angle = -Double.pi / 2 + 2 * Double.pi * Double(index) / Double(items.count)
+                Button {
+                    item.action()
+                    close()
+                } label: {
+                    Image(systemName: item.systemImage)
+                        .font(.system(size: 19, weight: .medium))
+                        .frame(width: buttonSize, height: buttonSize)
+                        .foregroundStyle(item.isSelected ? Color.white : Color.primary)
+                        .background(Circle().fill(item.isSelected ? Color.accentColor : Color(uiColor: .systemBackground)))
+                }
+                .buttonStyle(.plain)
+                .disabled(!item.isEnabled)
+                .opacity(item.isEnabled ? 1 : 0.4)
+                .accessibilityLabel(item.title)
+                .position(x: wheelCenter.x + radius * cos(angle), y: wheelCenter.y + radius * sin(angle))
+            }
+        }
     }
 }
 

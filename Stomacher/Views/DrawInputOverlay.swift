@@ -25,6 +25,8 @@ struct DrawInputOverlay: UIViewRepresentable {
     var cellSize: CGFloat
     var isEnabled: Bool
     var usesApplePencilOnly: Bool
+    /// Kalles med punktet i vinduet når én finger trykker kort. `nil` slår trykket av.
+    var onFingerTap: ((CGPoint) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
         Coordinator(store: store)
@@ -40,14 +42,25 @@ struct DrawInputOverlay: UIViewRepresentable {
         draw.delegate = context.coordinator
         view.addGestureRecognizer(draw)
 
+        // Bare fingre, én berøring: et drag blir panorering og to fingre blir zoom,
+        // så trykket feiler da av seg selv og konkurrerer ikke med ScrollView.
+        let fingerTap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleFingerTap(_:)))
+        fingerTap.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.direct.rawValue)]
+        fingerTap.numberOfTouchesRequired = 1
+        view.addGestureRecognizer(fingerTap)
+
         context.coordinator.drawGesture = draw
+        context.coordinator.fingerTapGesture = fingerTap
+        context.coordinator.onFingerTap = onFingerTap
         context.coordinator.update(store: store, cellSize: cellSize, isEnabled: isEnabled, usesApplePencilOnly: usesApplePencilOnly)
         return view
     }
 
     func updateUIView(_ uiView: DrawingTouchView, context: Context) {
+        context.coordinator.onFingerTap = onFingerTap
+        context.coordinator.fingerTapGesture?.isEnabled = onFingerTap != nil
         context.coordinator.update(store: store, cellSize: cellSize, isEnabled: isEnabled, usesApplePencilOnly: usesApplePencilOnly)
-        uiView.isUserInteractionEnabled = isEnabled
+        uiView.isUserInteractionEnabled = isEnabled || onFingerTap != nil
     }
 
     final class DrawingTouchView: UIView {}
@@ -102,6 +115,8 @@ struct DrawInputOverlay: UIViewRepresentable {
         private var usesApplePencilOnly = false
 
         weak var drawGesture: DrawingGestureRecognizer?
+        weak var fingerTapGesture: UITapGestureRecognizer?
+        var onFingerTap: ((CGPoint) -> Void)?
 
         init(store: PatternStore) {
             self.store = store
@@ -138,6 +153,11 @@ struct DrawInputOverlay: UIViewRepresentable {
             default:
                 break
             }
+        }
+
+        @objc func handleFingerTap(_ recognizer: UITapGestureRecognizer) {
+            guard recognizer.state == .ended else { return }
+            onFingerTap?(recognizer.location(in: nil))
         }
 
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {

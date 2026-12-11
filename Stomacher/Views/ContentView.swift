@@ -439,6 +439,7 @@ private struct HelpOverlayView: View {
 
                         HelpSection(title: "Verktøy") {
                             HelpItem(systemImage: "applepencil", title: "Apple Pencil", text: "På iPad kan du la Apple Pencil redigere mønsteret mens fingrene brukes til flytting og zoom. Trykk én rute eller dra over flere; første berørte rute tegnes også. Double-tap på Pencil bytter mellom Tegn og Visk. På Mac brukes mus eller trackpad, og Pencil-valget skjules.")
+                            HelpItem(systemImage: "circle.dashed", title: "Verktøyhjul", text: "Vises når Apple Pencil er slått på. Med Verktøyhjul på åpner et kort trykk med én finger på arbeidsflaten en liten ring rundt fingeren med Tegn, Visk, Fyll inn, Marker, Pipette, Angre og Gjør om. Velg et verktøy, eller trykk utenfor ringen for å lukke den. Dra og klyp med fingrene flytter og zoomer som før, så du kan jobbe uten sidepanelet.")
                             HelpItem(systemImage: "lock", title: "Autolås", text: "Når autolås er av, holder appen skjermen våken mens den er aktiv. Det er nyttig ved sying fra skjerm.")
                             HelpItem(systemImage: "hand.raised", title: "Flytt", text: "Flytter arbeidsflaten. Velg Ark for vanlig panorering, eller Mønster for å skyve selve innholdet i rutenettet.")
                             HelpItem(systemImage: "paintbrush.pointed", title: "Tegn", text: "Fyller ruter med valgt palettfarge. Tegning utenfor en lukket ytterkant blir stoppet.")
@@ -706,6 +707,12 @@ private struct InspectorView: View {
                 if supportsApplePencilEditing {
                     Toggle(isOn: $store.usesApplePencilForEditing) {
                         Label("Apple Pencil", systemImage: "applepencil")
+                    }
+
+                    if store.usesApplePencilForEditing {
+                        Toggle(isOn: $store.usesFingerToolWheel) {
+                            Label("Verktøyhjul", systemImage: "circle.dashed")
+                        }
                     }
                 }
 

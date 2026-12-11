@@ -97,6 +97,11 @@ final class PatternStore: ObservableObject {
             UserDefaults.standard.set(usesApplePencilForEditing, forKey: Self.applePencilEditingKey)
         }
     }
+    @Published var usesFingerToolWheel = false {
+        didSet {
+            UserDefaults.standard.set(usesFingerToolWheel, forKey: Self.fingerToolWheelKey)
+        }
+    }
     @Published var isAutolockEnabled = true {
         didSet {
             UserDefaults.standard.set(isAutolockEnabled, forKey: Self.autolockEnabledKey)
@@ -117,6 +122,7 @@ final class PatternStore: ObservableObject {
     // Bytt til diff-baserte steg hvis det trengs mye lengre historikk.
     private let maximumHistoryDepth = 30
     private static let applePencilEditingKey = "no.abrahamsen.stomacher.usesApplePencilForEditing"
+    private static let fingerToolWheelKey = "no.abrahamsen.stomacher.usesFingerToolWheel"
     private static let autolockEnabledKey = "no.abrahamsen.stomacher.isAutolockEnabled"
     private let customPalettesKey = "no.abrahamsen.stomacher.customPalettes"
     private var autosaveTask: Task<Void, Never>?
@@ -142,6 +148,7 @@ final class PatternStore: ObservableObject {
         self.document = document
         self.selectedSwatchID = document.palette.first?.id ?? UUID()
         self.usesApplePencilForEditing = UserDefaults.standard.bool(forKey: Self.applePencilEditingKey)
+        self.usesFingerToolWheel = UserDefaults.standard.bool(forKey: Self.fingerToolWheelKey)
         self.isAutolockEnabled = UserDefaults.standard.object(forKey: Self.autolockEnabledKey) as? Bool ?? true
         self.customPalettes = Self.loadCustomPalettes(key: customPalettesKey)
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
