@@ -7,7 +7,8 @@
 # Steg: simulator (du bekrefter) -> arkiv -> opplasting til App Store Connect (du bekrefter).
 # Bygget havner i TestFlight. Ingenting sendes til App Store-gjennomgang eller publiseres.
 #
-# Trenger release.env (se release.env.example) med en App Store Connect API-nøkkel.
+# Signering og opplasting bruker Apple-kontoen som er logget inn i Xcode (Settings > Accounts),
+# og den må ha tilgang til teamet. Ingen API-nøkkel trengs. release.env er valgfri (f.eks. SIM_DEVICE).
 # SKIP_SIM=1 hopper over simulatoren. SKIP_UPLOAD=1 stopper etter at .ipa er laget.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -32,13 +33,6 @@ fi
 VERSION=$(grep -m1 -o 'MARKETING_VERSION: "[^"]*"' project.yml | cut -d'"' -f2)
 BUILD_NUMBER=$(date +%Y%m%d%H%M)   # må øke for hver opplasting; et tidsstempel gjør alltid det
 echo "Versjon $VERSION (bygg $BUILD_NUMBER), commit $(git rev-parse --short HEAD)"
-
-if [ -z "${SKIP_UPLOAD:-}" ]; then
-  for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_PATH; do
-    [ -n "${!v:-}" ] || { echo "Mangler $v i release.env (se release.env.example)"; exit 1; }
-  done
-  [ -f "$ASC_KEY_PATH" ] || { echo "ASC_KEY_PATH peker ikke på en fil: $ASC_KEY_PATH"; exit 1; }
-fi
 
 if [ -z "${SKIP_SIM:-}" ]; then
   ./build.sh sim
@@ -67,11 +61,10 @@ fi
 confirm "Laste opp $VERSION ($BUILD_NUMBER) til TestFlight?" || { echo "Stoppet før opplasting."; exit 0; }
 
 # Samme eksportinnstillinger, men med destination=upload, så xcodebuild laster opp selv.
+# Ingen -authenticationKey*: da signerer API-nøkkelen, og den har ikke tilgang til skyhåndterte sertifikater.
 step "Laster opp til App Store Connect (TestFlight)"
 cp ExportOptions.plist "$OUT/ExportOptions-upload.plist"
 plutil -replace destination -string upload "$OUT/ExportOptions-upload.plist"
 xcodebuild -exportArchive -archivePath "$OUT/Stomacher.xcarchive" -exportPath "$OUT/upload" \
-  -exportOptionsPlist "$OUT/ExportOptions-upload.plist" -allowProvisioningUpdates \
-  -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" \
-  -authenticationKeyIssuerID "$ASC_ISSUER_ID" -quiet
+  -exportOptionsPlist "$OUT/ExportOptions-upload.plist" -allowProvisioningUpdates -quiet
 echo "Ferdig. Bygg $BUILD_NUMBER behandles nå i App Store Connect og dukker opp i TestFlight om noen minutter."

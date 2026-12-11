@@ -37,7 +37,7 @@ SwiftUI-app for å tegne bringeduk-mønstre på et rutenett. Appen kjører på i
 ### Filer og utskrift
 - Lagre, Lagre som, Send til og Åpne `.stom`-filer (JSON), med dokumentliste og forhåndsvisning.
 - Filer lagres i appens iCloud Drive-mappe når iCloud er tilgjengelig, ellers lokalt i `Documents/Stomacher`.
-- Autosave hvert annet minutt ved ulagrede endringer: rett til filen når mønsteret har et lagringssted, ellers en sikkerhetskopi til `autosave.stom`.
+- Autosave hvert annet minutt og når appen går i bakgrunnen, ved ulagrede endringer: rett til filen når mønsteret har et lagringssted, ellers en sikkerhetskopi til `autosave.stom`.
 - PDF-eksport med forside, fargekart, symbolforklaring, oversikt og sideinndelt mønsterrutenett.
 
 Appen har også en innebygd hjelpeside (spørsmålstegnet øverst) som beskriver alle verktøyene.
@@ -66,7 +66,7 @@ For å kjøre på iPad trengs et utviklerteam med iCloud-tilgang (se `Stomacher/
 `./release.sh [ny-versjon]` bygger og laster opp et testbygg: den starter appen i simulatoren (du bekrefter ut fra skjermbildet), arkiverer et signert release-bygg og laster det opp til App Store Connect etter at du har bekreftet. Bygget dukker opp i TestFlight. Skriptet sender aldri noe til App Store-gjennomgang.
 
 - Versjonen settes i `project.yml`; byggnummeret er et tidsstempel, så det øker alltid.
-- Signering bruker Apple-kontoen som er logget inn i Xcode.
+- Signering og opplasting bruker Apple-kontoen som er logget inn i Xcode (Settings > Accounts); ingen API-nøkkel trengs.
 - `SKIP_SIM=1` hopper over simulatoren, `SKIP_UPLOAD=1` stopper etter at `.ipa` er laget i `build/ipa`.
 
-Engangsoppsett: kopier `release.env.example` til `release.env` og fyll inn en App Store Connect API-nøkkel (samme nøkkel som band_app kan brukes). Appen må finnes i App Store Connect med bundle-ID `no.abrahamsen.stomacher`.
+Engangsoppsett: logg inn i Xcode med kontoen som har tilgang til teamet. `release.env` er valgfri (se `release.env.example`, f.eks. `SIM_DEVICE`). Appen må finnes i App Store Connect med bundle-ID `no.abrahamsen.stomacher`.
