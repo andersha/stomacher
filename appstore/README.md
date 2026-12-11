@@ -3,7 +3,8 @@
 Alt materialet til App Store-siden ligger her. Tekstene følger mappeoppsettet til fastlane `deliver`, men fastlane trengs ikke: lim dem inn i App Store Connect.
 
 - `metadata/no/` og `metadata/en-US/`: navn (maks 30 tegn), undertittel (30), nøkkelord (100), promotekst (170), beskrivelse (4000) og «Nytt i denne versjonen».
-- `personvern.md`: utkast til personvernerklæring. Fyll inn klammene og legg den ut på en offentlig nettside.
+- `metadata/primary_category.txt`, `privacy_url.txt` og `support_url.txt`: kategori og nettadresser.
+- Personvern- og støttesiden ligger i `band_app/site/bringeduk/` (GitHub Pages, https://andersha.github.io/bringeduk/).
 - `screenshots/` (ikke i git): lages med `./screenshots.sh`.
 
 ## Skjermbilder
@@ -28,17 +29,22 @@ Ferdig i koden:
 - [x] Ulagrede endringer lagres når appen går i bakgrunnen
 - [x] iPhone åpner på lerretet (før var lerretet utilgjengelig på iPhone)
 
-Gjøres i App Store Connect (bare Anders):
+Bestemt:
 
-- [ ] Personvern-URL (påkrevd): legg ut `personvern.md`, f.eks. på GitHub Pages
-- [ ] Støtte-URL (påkrevd): en enkel side eller e-postlenke
-- [ ] App-personvern («nutrition label»): velg **Data Not Collected**
+- [x] Pris: gratis
+- [x] Kategori: Grafikk og design (også satt i `project.yml`)
+- [x] Første offentlige versjon: 1.0.0 (satt i `project.yml`)
+- [x] Personvern-URL: https://andersha.github.io/bringeduk/privacy/
+- [x] Støtte-URL: https://andersha.github.io/bringeduk/
+
+Gjøres av Anders:
+
+- [ ] Pushe `band_app/site` så sidene blir publisert, og sjekke at begge URL-ene virker
+- [ ] App Store Connect › App-personvern: velg **Data Not Collected**
 - [ ] Aldersgrense: svar «nei» på alt i spørreskjemaet, som gir 4+
-- [ ] Kategori: primær **Grafikk og design** (eller Livsstil). `project.yml` sier i dag *education*, det påvirker ikke App Store-kategorien
-- [ ] Pris og tilgjengelighet: gratis eller betalt, og hvilke land
+- [ ] Pris og tilgjengelighet: gratis, velg land
 - [ ] Opphavsrett, f.eks. «2026 Anders Abrahamsen»
 - [ ] EU-forhandlerstatus (DSA): erklær om du er næringsdrivende eller ikke
 - [ ] Kontaktinfo til gjennomgangen. Appen har ingen innlogging, så demokonto trengs ikke
 - [ ] Sjekk at navnet «Bringeduk – mønsterdesign» er ledig
-- [ ] Versjonsnummer: vurder 1.0.0 for første offentlige versjon (`./release.sh 1.0.0`)
-- [ ] Velg et TestFlight-bygg på versjonen og send til gjennomgang
+- [ ] `./release.sh` (laster opp 1.0.0 til TestFlight), velg bygget i App Store Connect og send til gjennomgang
