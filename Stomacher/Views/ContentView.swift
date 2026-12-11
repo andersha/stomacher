@@ -28,7 +28,7 @@ struct ContentView: View {
     @State private var showingHelp = false
     @State private var pendingExport: PendingExport?
     @State private var pendingOpenAction: PendingOpenAction?
-    @State private var showingNewConfirmation = false
+    @State private var pendingNewBelt: Bool?
     @State private var replaceSourceID = PaletteSwatch.defaultPalette[0].id
     @State private var replaceTargetID = PaletteSwatch.defaultPalette[1].id
 
@@ -94,11 +94,17 @@ struct ContentView: View {
                     .disabled(!store.canRedo)
                     .keyboardShortcut("z", modifiers: [.command, .shift])
 
-                    Button {
-                        if store.hasUnsavedChanges {
-                            showingNewConfirmation = true
-                        } else {
-                            store.newDocument()
+                    Menu {
+                        Button {
+                            requestNewDocument(belt: false)
+                        } label: {
+                            Label("Ny bringeduk", systemImage: "doc.badge.plus")
+                        }
+
+                        Button {
+                            requestNewDocument(belt: true)
+                        } label: {
+                            Label("Nytt belte med samme farger", systemImage: "rectangle.split.3x1")
                         }
                     } label: {
                         Label("Ny", systemImage: "doc.badge.plus")
@@ -140,10 +146,15 @@ struct ContentView: View {
                 }
             }
         }
-        .alert("Start nytt mønster?", isPresented: $showingNewConfirmation) {
+        .alert("Start nytt mønster?", isPresented: Binding(
+            get: { pendingNewBelt != nil },
+            set: { if !$0 { pendingNewBelt = nil } }
+        )) {
             Button("Avbryt", role: .cancel) {}
             Button("Forkast endringer", role: .destructive) {
-                store.newDocument()
+                if let belt = pendingNewBelt {
+                    createNewDocument(belt: belt)
+                }
             }
         } message: {
             Text("Ulagrede endringer i dette mønsteret vil gå tapt.")
@@ -354,6 +365,22 @@ struct ContentView: View {
         }
     }
 
+    private func requestNewDocument(belt: Bool) {
+        if store.hasUnsavedChanges {
+            pendingNewBelt = belt
+        } else {
+            createNewDocument(belt: belt)
+        }
+    }
+
+    private func createNewDocument(belt: Bool) {
+        if belt {
+            store.newMatchingBelt()
+        } else {
+            store.newDocument()
+        }
+    }
+
     private func saveDocument() {
         do {
             try store.save()
@@ -452,7 +479,7 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "minus.magnifyingglass", title: "Zoom", text: "Bruk minus, pluss og 100 % for å zoome arbeidsflaten. Du kan også klype på lerretet.")
                             HelpItem(systemImage: "xmark.circle", title: "Fjern markering", text: "Vises ved siden av zoom når noe er markert. Tømmer markeringen uten å endre rutene i mønsteret.")
                             HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil 30 steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
-                            HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Starter et nytt mønster. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
+                            HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Velg Ny bringeduk for et tomt mønster, eller Nytt belte med samme farger for et langt, smalt rutenett (400 × 20) med samme palett og teknikk som mønsteret du står i. Utklippstavlen beholdes ved nytt belte: kopier et motiv fra bringeduken først, lag beltet, og lim inn. Bruk så Fliselegg for å gjenta motivet langs beltet. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
                             HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt og når du går ut av appen: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
                             HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Fra annet sted åpner en .stom-fil via filvelgeren.")
                         }
@@ -460,7 +487,7 @@ private struct HelpOverlayView: View {
                         HelpSection(title: "Dokument") {
                             HelpItem(systemImage: "textformat", title: "Navn", text: "Endrer mønsternavnet som brukes ved lagring, eksport og visning i dokumentlisten.")
                             HelpItem(systemImage: "text.alignleft", title: "Beskrivelse", text: "Åpner et stort tekstfelt der du kan skrive en detaljert mønsterbeskrivelse. Teksten lagres i .stom-filen sammen med mønsteret.")
-                            HelpItem(systemImage: "rectangle.expand.vertical", title: "Bredde og høyde", text: "Endrer antall ruter i arbeidsflaten. Hvis en mindre størrelse fjerner tegnede ruter, får du en advarsel først.")
+                            HelpItem(systemImage: "rectangle.expand.vertical", title: "Bredde og høyde", text: "Endrer antall ruter i arbeidsflaten. Bredden går fra 10 til 600 ruter i steg på 10, høyden fra 4 til 200 ruter i steg på 1, så du kan lage både bringeduker og lange, smale belter. Hvis en mindre størrelse fjerner tegnede ruter, får du en advarsel først.")
                             HelpItem(systemImage: "square.grid.3x3", title: "Ruteblokk", text: "Bestemmer avstanden mellom kraftigere hjelpelinjer, for eksempel hver 10. rute.")
                             HelpItem(systemImage: "shield", title: "Beskytt", text: "Låser mønsteret mot redigering. Bruk dette når tegningen er klar for lesing eller sy-modus.")
                         }
@@ -706,13 +733,13 @@ private struct InspectorView: View {
                         store.document.width
                     } set: { newValue in
                         requestResize(width: newValue, height: store.document.height)
-                    }, in: 40...260, step: 10)
+                    }, in: 10...600, step: 10)
 
                     Stepper("Høyde: \(store.document.height)", value: Binding {
                         store.document.height
                     } set: { newValue in
                         requestResize(width: store.document.width, height: newValue)
-                    }, in: 40...200, step: 10)
+                    }, in: 4...200, step: 1)
 
                     Stepper("Ruteblokk: \(store.document.gridBlockSize)", value: Binding {
                         store.document.gridBlockSize
@@ -832,7 +859,7 @@ private struct InspectorView: View {
                                     .disabled(store.selection.isEmpty)
                                 }
 
-                                Stepper("Kolonner: \(tileColumns)", value: $tileColumns, in: 1...20)
+                                Stepper("Kolonner: \(tileColumns)", value: $tileColumns, in: 1...60)
                                 Stepper("Rader: \(tileRows)", value: $tileRows, in: 1...20)
                                 Toggle("Speil annenhver kolonne", isOn: $flipAlternateColumns)
                                 Toggle("Speil annenhver rad", isOn: $flipAlternateRows)

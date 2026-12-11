@@ -882,8 +882,35 @@ final class PatternStore: ObservableObject {
         selectedSwatchID = document.palette.first?.id ?? selectedSwatchID
         selection.removeAll()
         clipboard.removeAll()
+        resetForNewDocument(message: "Ny arbeidsflate")
+    }
+
+    /// Nytt belte som matcher gjeldende mønster: samme palett og teknikk, langt
+    /// og smalt rutenett. Utklippstavlen beholdes, så et kopiert motiv fra
+    /// bringeduken kan limes rett inn (fargene peker på samme palett).
+    func newMatchingBelt() {
+        let source = document
+        document = PatternDocument(
+            title: source.title.isEmpty || source.title == "Ny bringeduk" ? "Nytt belte" : "\(source.title) – belte",
+            technique: source.technique,
+            width: 400,
+            height: 20,
+            gridBlockSize: source.gridBlockSize,
+            paletteID: source.paletteID,
+            paletteName: source.paletteName,
+            palette: source.palette
+        )
+        normalizeCurrentPalette()
+        if !document.palette.contains(where: { $0.id == selectedSwatchID }) {
+            selectedSwatchID = document.palette.first?.id ?? selectedSwatchID
+        }
+        selection.removeAll()
+        resetForNewDocument(message: "Nytt belte med samme farger")
+    }
+
+    private func resetForNewDocument(message: String) {
         currentDocumentURL = nil
-        statusMessage = "Ny arbeidsflate"
+        statusMessage = message
         hasUnsavedChanges = false
         resetHistory()
     }
