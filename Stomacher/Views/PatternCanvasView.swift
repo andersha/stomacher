@@ -219,39 +219,59 @@ struct PatternCanvasView: View {
     }
 }
 
-/// Liten ring med de mest brukte verktøyene rundt et fingertrykk (Pencil-modus).
-/// Lukkes ved valg eller trykk utenfor ringen.
+/// Ring med de mest brukte verktøyene rundt et fingertrykk (Pencil-modus).
+/// Fargeknappen bytter til en ring med paletten. Lukkes ved valg eller trykk utenfor.
 private struct ToolWheelView: View {
     @ObservedObject var store: PatternStore
     var center: CGPoint
     var close: () -> Void
 
-    private let radius: CGFloat = 64
-    private let buttonSize: CGFloat = 46
+    @State private var showsColors = false
+
+    private let buttonSize: CGFloat = 54
     private static let tools: [CanvasTool] = [.paint, .erase, .fill, .select, .pipette]
 
     private struct Item {
         var title: String
-        var systemImage: String
+        var systemImage: String?
+        var color: Color?
         var isSelected: Bool
-        var isEnabled: Bool
+        var isEnabled = true
+        var closesWheel = true
         var action: () -> Void
     }
 
-    private var items: [Item] {
+    private var toolItems: [Item] {
         Self.tools.map { tool in
-            Item(title: tool.title, systemImage: tool.systemImage, isSelected: store.tool == tool, isEnabled: true) {
+            Item(title: tool.title, systemImage: tool.systemImage, isSelected: store.tool == tool) {
                 store.tool = tool
             }
         } + [
+            Item(title: "Farge", systemImage: "paintpalette", color: store.selectedSwatch?.color, isSelected: false, closesWheel: false) {
+                showsColors = true
+            },
             Item(title: "Angre", systemImage: "arrow.uturn.backward", isSelected: false, isEnabled: store.canUndo) { store.undo() },
             Item(title: "Gjør om", systemImage: "arrow.uturn.forward", isSelected: false, isEnabled: store.canRedo) { store.redo() }
         ]
     }
 
+    private var colorItems: [Item] {
+        store.document.palette.map { swatch in
+            Item(title: swatch.name, color: swatch.color, isSelected: store.selectedSwatchID == swatch.id) {
+                // Som i paletten i sidepanelet: Fyll inn beholdes, ellers byttes det til Tegn.
+                store.selectedSwatchID = swatch.id
+                if store.tool != .fill {
+                    store.tool = .paint
+                }
+            }
+        }
+    }
+
     var body: some View {
-        let items = items
-        let wheelCenter = center
+        let items = showsColors ? colorItems : toolItems
+        // Ringen vokser med antall knapper, så mange farger ikke overlapper.
+        let radius = max(88, CGFloat(items.count) * (buttonSize + 8) / (2 * .pi))
+        let diameter = (radius + buttonSize / 2 + 8) * 2
         ZStack {
             Color.clear
                 .contentShape(Rectangle())
@@ -259,31 +279,56 @@ private struct ToolWheelView: View {
 
             Circle()
                 .fill(Color.primary.opacity(0.06))
-                .frame(width: (radius + buttonSize / 2 + 6) * 2, height: (radius + buttonSize / 2 + 6) * 2)
-                .position(wheelCenter)
+                .frame(width: diameter, height: diameter)
+                .position(center)
                 .allowsHitTesting(false)
 
+            if showsColors {
+                wheelButton(Item(title: "Tilbake", systemImage: "chevron.backward", isSelected: false, closesWheel: false) {
+                    showsColors = false
+                })
+                .position(center)
+            }
+
             ForEach(items.indices, id: \.self) { index in
-                let item = items[index]
                 let angle = -Double.pi / 2 + 2 * Double.pi * Double(index) / Double(items.count)
-                Button {
-                    item.action()
-                    close()
-                } label: {
-                    Image(systemName: item.systemImage)
-                        .font(.system(size: 19, weight: .medium))
-                        .frame(width: buttonSize, height: buttonSize)
-                        .foregroundStyle(item.isSelected ? Color.white : Color.primary)
-                        .background(Circle().fill(item.isSelected ? Color.accentColor.opacity(0.8) : Color(uiColor: .systemBackground).opacity(0.55)))
-                        .overlay(Circle().stroke(Color.primary.opacity(0.15), lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-                .disabled(!item.isEnabled)
-                .opacity(item.isEnabled ? 1 : 0.4)
-                .accessibilityLabel(item.title)
-                .position(x: wheelCenter.x + radius * cos(angle), y: wheelCenter.y + radius * sin(angle))
+                wheelButton(items[index])
+                    .position(x: center.x + radius * cos(angle), y: center.y + radius * sin(angle))
             }
         }
+    }
+
+    private func wheelButton(_ item: Item) -> some View {
+        Button {
+            item.action()
+            if item.closesWheel { close() }
+        } label: {
+            ZStack {
+                Circle().fill(
+                    item.systemImage == nil
+                        ? (item.color ?? .clear).opacity(0.9)
+                        : item.isSelected ? Color.accentColor.opacity(0.8) : Color(uiColor: .systemBackground).opacity(0.55)
+                )
+                Circle().stroke(item.isSelected && item.systemImage == nil ? Color.primary : Color.primary.opacity(0.15),
+                                lineWidth: item.isSelected && item.systemImage == nil ? 3 : 1)
+                if let systemImage = item.systemImage {
+                    Image(systemName: systemImage)
+                        .font(.system(size: 21, weight: .medium))
+                        .foregroundStyle(item.isSelected ? Color.white : Color.primary)
+                }
+                if item.systemImage != nil, let color = item.color {
+                    // Fargeknappen viser valgt farge som en prikk.
+                    Circle().fill(color).frame(width: 14, height: 14)
+                        .overlay(Circle().stroke(Color.primary.opacity(0.3), lineWidth: 1))
+                        .offset(x: 16, y: 16)
+                }
+            }
+            .frame(width: buttonSize, height: buttonSize)
+        }
+        .buttonStyle(.plain)
+        .disabled(!item.isEnabled)
+        .opacity(item.isEnabled ? 1 : 0.4)
+        .accessibilityLabel(item.title)
     }
 }
 
