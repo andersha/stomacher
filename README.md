@@ -1,40 +1,72 @@
-# Bringeduk
+# Stomacher (Bringeduk)
 
-SwiftUI-prototype for å tegne bringeduk-mønstre på et vanlig rutenett.
+SwiftUI-app for å tegne bringeduk-mønstre på et rutenett. Appen kjører på iPad og iPhone (iOS 17 eller nyere), og som iPad-app på Mac med Apple Silicon.
 
 ## Funksjoner
 
-- Stor scroll- og zoom-bar arbeidsflate på 180 x 120 ruter.
-- Justerbar rutenettblokk for markerte hjelpelinjer.
+### Arbeidsflate
+- Stor scroll- og zoombar arbeidsflate, standard 180 x 120 ruter, med justerbar bredde og høyde.
+- Justerbar ruteblokk for kraftigere hjelpelinjer (hver 2. til 20. rute).
 - Teknikkvalg for perler, korssting og plattsøm.
-- Fargepalett med symboler for utskrift.
-- Velg standardpaletten eller lag egne paletter med fargekart og RGB/HSL/CMYK/HSV-koder.
-- Flytt, tegn, visk, marker og pipette.
-- Egen ytterkant for mønsteret; uten ytterkant brukes hele rutenettet.
-- Skjul ubrukt område utenfor egen ytterkant i arbeidsflaten og PDF-eksport.
+- Navn og fritekst-beskrivelse lagres sammen med mønsteret.
+
+### Verktøy
+- Flytt (ark eller selve mønsteret), tegn, fyll inn, visk, ytterkant, marker, pipette og bytt farge.
+- Fyll inn fyller et lukket område og ber om bekreftelse når over 100 ruter endres.
+- Egen ytterkant for mønsteret, tegnet for hånd eller funnet automatisk fra de tegnede rutene. Uten ytterkant brukes hele rutenettet.
+- Skjul ubrukt område utenfor ytterkanten i arbeidsflaten og PDF-eksport.
+- Angre og gjør om (inntil fem steg).
+- Apple Pencil-modus der bare pennen redigerer, mens finger brukes til flytting og klyp-zoom. Double-tap på pennen bytter mellom tegn og visk.
+
+### Markering og generering
 - Marker med rektangel som standard, eller bytt til enkeltruter.
-- Apple Pencil-modus der bare pennen redigerer mønsteret, mens finger brukes til flytting og klyp-zoom.
-- Apple Pencil double-tap bytter mellom tegn og visk.
-- Kopier/lim inn markerte strukturer.
+- Kopier, klipp ut, lim inn og dra markeringen til et nytt sted.
 - Speil horisontalt/vertikalt, roter 90 grader og bygg et fullt kvadrat fra markert 1/4.
+- Generer fra markering: speil til par, roter til rosett og fliselegg med valgfri speiling av annenhver kolonne eller rad.
+
+### Farger
+- Fargepalett med symboler for utskrift.
+- Velg standardpaletten eller lag egne paletter med fargekart, HEX/RGB/HSL/HSV/CMYK-koder og søk i DMC-farger.
 - Bytt én farge med en annen i hele mønsteret.
-- Synlig lagring og åpning av `.stom`-filer.
-- Autosave hvert minutt når dokumentet har et valgt lagringssted.
+
+### Sying
+- Beskytt mønsteret mot redigering.
+- Sy-modus: start fra et valgfritt hjørne, gå rute for rute eller linje for linje. Passerte ruter gråes ut og fremdriften lagres i filen.
+- Autolås kan slås av, slik at skjermen holdes våken mens du syr.
+
+### Filer og utskrift
+- Lagre, Lagre som, Send til og Åpne `.stom`-filer (JSON), med dokumentliste og forhåndsvisning.
+- Filer lagres i appens iCloud Drive-mappe når iCloud er tilgjengelig, ellers lokalt i `Documents/Stomacher`.
+- Autosave hvert annet minutt: ved ulagrede endringer skrives en sikkerhetskopi til `autosave.stom` i samme mappe.
 - PDF-eksport med forside, fargekart, symbolforklaring, oversikt og sideinndelt mønsterrutenett.
+
+Appen har også en innebygd hjelpeside (spørsmålstegnet øverst) som beskriver alle verktøyene.
+
+## Prosjektstruktur
+
+- `Stomacher/Views`: SwiftUI-visninger (inspektør, lerret, hjelp, dokumentliste).
+- `Stomacher/Models`: dokumentmodell, `.stom`-format, appstate (`PatternStore`), paletter og mønstergenerering.
+- `Stomacher/Export`: PDF-eksport.
+- `eksempler/`: eksempelmønstre.
 
 ## Bygg
 
-Prosjektet bruker XcodeGen for å generere Xcode-prosjektet.
+Prosjektet bruker [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). `project.yml` er kilden til prosjektoppsettet, så endringer i byggeinnstillinger gjøres der og ikke direkte i Xcode. Skriptene under genererer Xcode-prosjektet på nytt hver gang.
 
 ```sh
-xcodegen generate
-xcodebuild -project Stomacher.xcodeproj -scheme Stomacher -sdk iphonesimulator -derivedDataPath ./DerivedData build
+./build.sh          # sjekk-bygg for iOS uten signering, trenger ingen simulator
+./build.sh sim      # bygg og start appen i en iPad-simulator
+open Stomacher.xcodeproj
 ```
 
-I Codex/sandboxet miljø bør verifisering kjøres med generisk iOS-destinasjon, siden CoreSimulator ofte ikke er tilgjengelig:
+For å kjøre på iPad trengs et utviklerteam med iCloud-tilgang (se `Stomacher/Stomacher.entitlements`).
 
-```sh
-xcodebuild -project Stomacher.xcodeproj -scheme Stomacher -destination generic/platform=iOS -derivedDataPath ./DerivedData CODE_SIGNING_ALLOWED=NO build
-```
+## TestFlight
 
-Åpne `Stomacher.xcodeproj` i Xcode for å kjøre appen på iPad eller simulator.
+`./release.sh [ny-versjon]` bygger og laster opp et testbygg: den starter appen i simulatoren (du bekrefter ut fra skjermbildet), arkiverer et signert release-bygg og laster det opp til App Store Connect etter at du har bekreftet. Bygget dukker opp i TestFlight. Skriptet sender aldri noe til App Store-gjennomgang.
+
+- Versjonen settes i `project.yml`; byggnummeret er et tidsstempel, så det øker alltid.
+- Signering bruker Apple-kontoen som er logget inn i Xcode.
+- `SKIP_SIM=1` hopper over simulatoren, `SKIP_UPLOAD=1` stopper etter at `.ipa` er laget i `build/ipa`.
+
+Engangsoppsett: kopier `release.env.example` til `release.env` og fyll inn en App Store Connect API-nøkkel (samme nøkkel som band_app kan brukes). Appen må finnes i App Store Connect med bundle-ID `no.abrahamsen.stomacher`.

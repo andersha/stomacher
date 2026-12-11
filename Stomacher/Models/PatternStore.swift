@@ -184,7 +184,7 @@ final class PatternStore: ObservableObject {
 
     var sewingPassedCells: Set<GridCoordinate> {
         guard document.isProtected, let progress = document.sewingProgress else { return [] }
-        let traversal = document.sewingTraversal(from: progress.startCorner)
+        let traversal = sewingTraversal(from: progress.startCorner)
         guard let currentIndex = traversal.firstIndex(of: progress.current), currentIndex > 0 else { return [] }
         return Set(traversal[..<currentIndex])
     }
@@ -202,6 +202,18 @@ final class PatternStore: ObservableObject {
         let value = document.computePatternArea()
         patternAreaCache = (key, value)
         return value
+    }
+
+    /// Bruker den mellomlagrede mønsterflaten i stedet for
+    /// `document.isWithinPatternArea`, som regner ut hele flaten på nytt for
+    /// hvert kall. Det gjorde rektangelmarkering, tegning, lim inn og
+    /// generering svært tregt når mønsteret har egen ytterkant.
+    private func isWithinPatternArea(_ coordinate: GridCoordinate) -> Bool {
+        activePatternArea?.insideCells.contains(coordinate) ?? true
+    }
+
+    private func sewingTraversal(from startCorner: SewingStartCorner) -> [GridCoordinate] {
+        document.sewingTraversal(from: startCorner, patternArea: activePatternArea?.insideCells)
     }
 
     var canAdvanceSewingCell: Bool {
@@ -277,7 +289,7 @@ final class PatternStore: ObservableObject {
 
     func startSewing(from startCorner: SewingStartCorner) {
         guard document.isProtected else { return }
-        guard let current = document.sewingTraversal(from: startCorner).first else {
+        guard let current = sewingTraversal(from: startCorner).first else {
             statusMessage = "Ingen ruter å sy"
             return
         }
@@ -324,7 +336,7 @@ final class PatternStore: ObservableObject {
     func jumpSewing(to coordinate: GridCoordinate) {
         guard document.isProtected, let progress = document.sewingProgress else { return }
         guard document.cells[coordinate] != nil else { return }
-        let traversal = document.sewingTraversal(from: progress.startCorner)
+        let traversal = sewingTraversal(from: progress.startCorner)
         guard traversal.contains(coordinate) else { return }
 
         document.sewingProgress?.current = coordinate
@@ -436,7 +448,7 @@ final class PatternStore: ObservableObject {
         case .hand:
             statusMessage = "Flytt mønsteret"
         case .paint:
-            guard document.isWithinPatternArea(coordinate) else {
+            guard isWithinPatternArea(coordinate) else {
                 statusMessage = "Utenfor ytterkant"
                 return
             }
@@ -467,9 +479,9 @@ final class PatternStore: ObservableObject {
             document.outlineCells.insert(coordinate)
             selection.removeAll()
             touch()
-            statusMessage = document.activePatternArea() == nil ? "Tegn en lukket ytterkant" : "Ytterkant"
+            statusMessage = activePatternArea == nil ? "Tegn en lukket ytterkant" : "Ytterkant"
         case .select:
-            guard document.isWithinPatternArea(coordinate) else {
+            guard isWithinPatternArea(coordinate) else {
                 statusMessage = "Utenfor ytterkant"
                 return
             }
@@ -516,7 +528,7 @@ final class PatternStore: ObservableObject {
         for (offset, swatchID) in clipboard {
             let target = GridCoordinate(x: origin.x + offset.x, y: origin.y + offset.y)
             guard contains(target) else { continue }
-            guard document.isWithinPatternArea(target) else { continue }
+            guard isWithinPatternArea(target) else { continue }
             if !didChange, document.cells[target] != swatchID {
                 beginUndoStep()
                 didChange = true
@@ -660,7 +672,7 @@ final class PatternStore: ObservableObject {
         placed.reserveCapacity(motif.cells.count)
         for (offset, swatchID) in motif.cells {
             let target = GridCoordinate(x: anchor.x + offset.x, y: anchor.y + offset.y)
-            guard contains(target), document.isWithinPatternArea(target) else { continue }
+            guard contains(target), isWithinPatternArea(target) else { continue }
             document.cells[target] = swatchID
             placed.insert(target)
         }
@@ -1109,7 +1121,7 @@ final class PatternStore: ObservableObject {
 
     private func nextSewingCell() -> GridCoordinate? {
         guard document.isProtected, let progress = document.sewingProgress else { return nil }
-        let traversal = document.sewingTraversal(from: progress.startCorner)
+        let traversal = sewingTraversal(from: progress.startCorner)
         guard let currentIndex = traversal.firstIndex(of: progress.current) else {
             return traversal.first
         }
@@ -1120,7 +1132,7 @@ final class PatternStore: ObservableObject {
 
     private func nextSewingLineStart() -> GridCoordinate? {
         guard document.isProtected, let progress = document.sewingProgress else { return nil }
-        let traversal = document.sewingTraversal(from: progress.startCorner)
+        let traversal = sewingTraversal(from: progress.startCorner)
         guard let currentIndex = traversal.firstIndex(of: progress.current) else {
             return traversal.first
         }
@@ -1220,7 +1232,7 @@ final class PatternStore: ObservableObject {
             for x in minX...maxX {
                 let coordinate = GridCoordinate(x: x, y: y)
                 guard contains(coordinate) else { continue }
-                guard document.isWithinPatternArea(coordinate) else { continue }
+                guard isWithinPatternArea(coordinate) else { continue }
                 coordinates.insert(coordinate)
             }
         }
@@ -1252,7 +1264,7 @@ final class PatternStore: ObservableObject {
         }
         selection.removeAll()
         touch()
-        statusMessage = document.activePatternArea() == nil ? "Tegn en lukket ytterkant" : "Ytterkant"
+        statusMessage = activePatternArea == nil ? "Tegn en lukket ytterkant" : "Ytterkant"
     }
 
     private func beginUndoStep() {

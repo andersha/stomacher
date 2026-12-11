@@ -855,7 +855,7 @@ private struct InspectorView: View {
                                 }
 
                                 if store.document.hasCustomOutline {
-                                    Text(store.document.activePatternArea() == nil ? "Ytterkanten er ikke lukket ennå. Når den lukkes brukes den som mønstergrense." : "Ytterkanten brukes som aktiv mønstergrense.")
+                                    Text(store.activePatternArea == nil ? "Ytterkanten er ikke lukket ennå. Når den lukkes brukes den som mønstergrense." : "Ytterkanten brukes som aktiv mønstergrense.")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
 

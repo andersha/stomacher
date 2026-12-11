@@ -255,8 +255,13 @@ struct PatternDocument: Codable, Identifiable {
     }
 
     func sewingTraversal(from startCorner: SewingStartCorner) -> [GridCoordinate] {
-        let bounds = printableBounds
-        let patternArea = activePatternArea()
+        sewingTraversal(from: startCorner, patternArea: activePatternArea())
+    }
+
+    /// Variant som tar inn en allerede utregnet mønsterflate, slik at kallere
+    /// med mellomlager (`PatternStore`) slipper å regne den ut på nytt.
+    func sewingTraversal(from startCorner: SewingStartCorner, patternArea: Set<GridCoordinate>?) -> [GridCoordinate] {
+        let bounds = patternArea?.bounds ?? fullBounds
         let yValues = stride(
             from: startCorner.verticalStep > 0 ? bounds.minY : bounds.maxY,
             through: startCorner.verticalStep > 0 ? bounds.maxY : bounds.minY,
