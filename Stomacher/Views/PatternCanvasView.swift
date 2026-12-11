@@ -250,6 +250,9 @@ private struct ToolWheelView: View {
             Item(title: "Farge", systemImage: "paintpalette", color: store.selectedSwatch?.color, isSelected: false, closesWheel: false) {
                 showsColors = true
             },
+            Item(title: "Fjern markering", systemImage: "xmark.circle", isSelected: false, isEnabled: !store.selection.isEmpty) {
+                store.clearSelection()
+            },
             Item(title: "Angre", systemImage: "arrow.uturn.backward", isSelected: false, isEnabled: store.canUndo) { store.undo() },
             Item(title: "Gjør om", systemImage: "arrow.uturn.forward", isSelected: false, isEnabled: store.canRedo) { store.redo() }
         ]
@@ -290,11 +293,16 @@ private struct ToolWheelView: View {
                 .position(center)
             }
 
-            ForEach(items.indices, id: \.self) { index in
-                let angle = -Double.pi / 2 + 2 * Double.pi * Double(index) / Double(items.count)
-                wheelButton(items[index])
-                    .position(x: center.x + radius * cos(angle), y: center.y + radius * sin(angle))
+            // Egen identitet per ring, så knappene byttes ut i stedet for å gli mellom plassene.
+            ZStack {
+                ForEach(items.indices, id: \.self) { index in
+                    let angle = -Double.pi / 2 + 2 * Double.pi * Double(index) / Double(items.count)
+                    wheelButton(items[index])
+                        .position(x: center.x + radius * cos(angle), y: center.y + radius * sin(angle))
+                }
             }
+            .id(showsColors)
+            .transaction { $0.animation = nil }
         }
     }
 
