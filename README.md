@@ -2,6 +2,12 @@
 
 SwiftUI-app for å tegne bringeduk-mønstre på et rutenett. Appen kjører på iPad og iPhone (iOS 17 eller nyere), og som iPad-app på Mac med Apple Silicon.
 
+## Kom i gang
+
+1. **Lag eller åpne et mønster.** Trykk Ny, eller Åpne og velg et av Eksemplene, og tegn med verktøyene i sidepanelet.
+2. **Beskytt og sy.** Slå på Beskytt når mønsteret er ferdig, så det ikke endres ved et uhell. Da dukker Sy opp: trykk Start, velg hjørne og bruk Neste rute og Neste linje mens du broderer eller perler. Fremdriften lagres.
+3. **Skriv ut.** Eksporter profesjonell PDF gir mønsteret på papir med fargekart og symboler.
+
 ## Funksjoner
 
 ### Arbeidsflate
@@ -13,7 +19,7 @@ SwiftUI-app for å tegne bringeduk-mønstre på et rutenett. Appen kjører på i
 ### Verktøy
 - Flytt (ark eller selve mønsteret), tegn, fyll inn, visk, ytterkant, marker, pipette og bytt farge.
 - Fyll inn fyller et lukket område og ber om bekreftelse når over 100 ruter endres.
-- Egen ytterkant for mønsteret, tegnet for hånd eller funnet automatisk fra de tegnede rutene. Uten ytterkant brukes hele rutenettet.
+- Egen ytterkant for mønsteret, tegnet for hånd eller laget med Finn automatisk fra de tegnede rutene. Uten ytterkant brukes hele rutenettet.
 - Skjul ubrukt område utenfor ytterkanten i arbeidsflaten og PDF-eksport.
 - Angre og gjør om (inntil 30 steg).
 - Apple Pencil-modus der bare pennen redigerer, mens finger brukes til flytting og klyp-zoom. Double-tap på pennen bytter mellom tegn og visk.

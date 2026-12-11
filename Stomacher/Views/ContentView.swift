@@ -482,18 +482,25 @@ private struct HelpOverlayView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
+                        HelpSection(title: "Kom i gang") {
+                            HelpParagraph("Appen brukes i tre steg:")
+                            HelpItem(systemImage: "1.circle", title: "Lag eller åpne et mønster", text: "Trykk Ny for et tomt mønster, eller Åpne og velg et av Eksemplene nederst. Tegn med verktøyene i sidepanelet: Tegn, Fyll inn, Visk, Marker og resten.")
+                            HelpItem(systemImage: "2.circle", title: "Beskytt og sy", text: "Når mønsteret er ferdig, slår du på Beskytt i sidepanelet. Da kan du ikke endre det ved et uhell, og seksjonen Sy dukker opp. Trykk Start, velg hjørnet du begynner i, og bruk Neste rute og Neste linje mens du broderer eller perler. Appen viser hvor du er og gråer ut det du har gjort, og husker fremdriften til neste gang.")
+                            HelpItem(systemImage: "3.circle", title: "Skriv ut", text: "Trykk Eksporter profesjonell PDF under Utskrift for å få mønsteret på papir, med fargekart og symboler.")
+                        }
+
                         HelpSection(title: "Hva appen gjør") {
                             HelpParagraph("Bringeduk er en tegneflate for å bygge bringedukmønstre på et rutenett. Hver utfylte rute får en farge fra paletten og vises som perle, korssting eller plattsøm, avhengig av teknikkvalget. Mønsteret kan lagres som .stom-fil, åpnes igjen senere og eksporteres som en profesjonell PDF med farger, symboler og sideinndelt rutenett.")
                         }
 
                         HelpSection(title: "Toppknapper") {
                             HelpItem(systemImage: "sidebar.left", title: "Sidepanel", text: "Viser eller skjuler panelet med dokument, verktøy, farger, sying og utskrift. På iPhone åpner appen på arbeidsflaten, og pilen øverst til venstre tar deg til panelet.")
-                            HelpItem(systemImage: "minus.magnifyingglass", title: "Zoom", text: "Bruk minus, pluss og 100 % for å zoome arbeidsflaten. Du kan også klype på lerretet.")
+                            HelpItem(systemImage: "minus.magnifyingglass", title: "Zoom", text: "Bruk minus, pluss eller glidebryteren mellom dem for å zoome arbeidsflaten. Du kan også klype på lerretet.")
                             HelpItem(systemImage: "xmark.circle", title: "Fjern markering", text: "Vises ved siden av zoom når noe er markert. Tømmer markeringen uten å endre rutene i mønsteret.")
                             HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil 30 steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
                             HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Velg Ny bringeduk for et tomt mønster, eller Nytt belte med samme farger for et langt, smalt rutenett (400 × 20) med samme palett og teknikk som mønsteret du står i. Utklippstavlen beholdes ved nytt belte: kopier et motiv fra bringeduken først, lag beltet, og lim inn. Bruk så Fliselegg for å gjenta motivet langs beltet. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
                             HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt og når du går ut av appen: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
-                            HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Fra annet sted åpner en .stom-fil via filvelgeren.")
+                            HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Sveip til venstre på et mønster for å slette det. Fra annet sted åpner en .stom-fil via filvelgeren.")
                             HelpItem(systemImage: "sparkles", title: "Eksempler", text: "Nederst i Åpne ligger ferdige eksempelmønstre: Første bringeduk (lite og enkelt), to bringeduker med skrå bunn (formet med Ytterkant og Skjul ubrukt område, så hjørnene som skjules av bunaden står tomme), et belte som matcher den ene, Åttebladrose, Kryss og roser, Belteborde og Kors og rombe i korssting. Et eksempel åpnes som et nytt, ulagret mønster som du kan endre fritt. Trykk Lagre for å beholde din versjon; originalen endres aldri.")
                         }
 
@@ -502,7 +509,7 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "text.alignleft", title: "Beskrivelse", text: "Åpner et stort tekstfelt der du kan skrive en detaljert mønsterbeskrivelse. Teksten lagres i .stom-filen sammen med mønsteret.")
                             HelpItem(systemImage: "rectangle.expand.vertical", title: "Bredde og høyde", text: "Endrer antall ruter i arbeidsflaten. Bredden går fra 10 til 600 ruter i steg på 10, høyden fra 4 til 200 ruter i steg på 1, så du kan lage både bringeduker og lange, smale belter. Hvis en mindre størrelse fjerner tegnede ruter, får du en advarsel først.")
                             HelpItem(systemImage: "square.grid.3x3", title: "Ruteblokk", text: "Bestemmer avstanden mellom kraftigere hjelpelinjer, for eksempel hver 10. rute.")
-                            HelpItem(systemImage: "shield", title: "Beskytt", text: "Låser mønsteret mot redigering. Bruk dette når tegningen er klar for lesing eller sy-modus.")
+                            HelpItem(systemImage: "shield", title: "Beskytt", text: "Låser mønsteret mot redigering, så det ikke endres ved et uhell. Når Beskytt er på, vises seksjonen Sy i sidepanelet.")
                         }
 
                         HelpSection(title: "Verktøy") {
@@ -513,7 +520,7 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "paintbrush.pointed", title: "Tegn", text: "Fyller ruter med valgt palettfarge. Tegning utenfor en lukket ytterkant blir stoppet.")
                             HelpItem(systemImage: "square.fill", title: "Fyll inn", text: "Trykk med pennen for å fylle det lukkede området rundt ruten med valgt farge. Ytterkantruter tas med i fyllingen, men stopper fyllingen fra å gå videre. Tom startrute stoppes også av fylte ruter; farget startrute stoppes også av tomme ruter og andre farger. Hvis mer enn 100 ruter endres, ber appen om bekreftelse først.")
                             HelpItem(systemImage: "eraser", title: "Visk", text: "Fjerner farge fra ruter. Hvis du visker på en ytterkant, fjernes også ytterkantruten.")
-                            HelpItem(systemImage: "lasso", title: "Ytterkant", text: "Tegner mønsterets aktive grense. Når kanten er lukket, brukes området innenfor som mønsterflate.")
+                            HelpItem(systemImage: "lasso", title: "Ytterkant", text: "Tegner mønsterets aktive grense. Når kanten er lukket, brukes området innenfor som mønsterflate. Har du ingen ytterkant ennå, lager Finn automatisk en ytterkant av de ytterste tegnede rutene.")
                             HelpItem(systemImage: "selection.pin.in.out", title: "Marker", text: "Markerer ruter for kopiering og transformasjon. Bruk Rektangel for et område, eller Enkeltruter for å bygge markeringen rute for rute.")
                             HelpItem(systemImage: "eyedropper", title: "Pipette", text: "Trykk en utfylt rute for å velge samme farge i paletten og gå tilbake til Tegn.")
                             HelpItem(systemImage: "arrow.triangle.2.circlepath", title: "Bytt farge", text: "Velg Fra- og Til-farge i verktøypanelet, og bytt alle forekomster i hele mønsteret.")
@@ -548,7 +555,7 @@ private struct HelpOverlayView: View {
                         HelpSection(title: "Ytterkant, sying og utskrift") {
                             HelpItem(systemImage: "square.dashed", title: "Skjul ubrukt område", text: "Når en lukket ytterkant finnes, kan området utenfor skjules i arbeidsflaten og holdes utenfor PDF-visningen.")
                             HelpItem(systemImage: "xmark.diamond", title: "Fjern ytterkant", text: "Sletter hele den egendefinerte ytterkanten. Da brukes hele rutenettet igjen som aktivt mønsterområde.")
-                            HelpItem(systemImage: "scissors", title: "Sy", text: "Når mønsteret er beskyttet kan du starte sying fra et hjørne. Appen markerer nåværende rute, gråer ut passerte ruter og lar deg gå til neste rute eller neste linje.")
+                            HelpItem(systemImage: "scissors", title: "Sy", text: "Når mønsteret er beskyttet, trykker du Start og velger hjørnet du begynner i. Appen markerer nåværende rute, gråer ut passerte ruter og lar deg gå videre med Neste rute eller Neste linje. Fremdriften lagres i filen, og Fortsett tar deg tilbake dit du slapp.")
                             HelpItem(systemImage: "printer", title: "Eksporter profesjonell PDF", text: "Lager en PDF med forside, fargekart, symbolforklaring, oversikt og sideinndelt mønsterrutenett.")
                         }
                     }
