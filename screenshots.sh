@@ -50,7 +50,7 @@ for device in "${DEVICES[@]}"; do
   shoot() {  # shoot <filnavn> <launch-argumenter...>
     local name=$1; shift
     xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
-    xcrun simctl launch "$udid" "$BUNDLE_ID" -AppleLanguages '(nb)' -AppleLocale nb_NO "$@" >/dev/null
+    xcrun simctl launch "$udid" "$BUNDLE_ID" -tourShown YES -AppleLanguages '(nb)' -AppleLocale nb_NO "$@" >/dev/null
     sleep 8   # la lerretet tegne ferdig
     # JPEG, fordi App Store avviser PNG med alfakanal (som simulatoren lager)
     xcrun simctl io "$udid" screenshot --type=jpeg "$dir/$name.jpg" >/dev/null 2>&1

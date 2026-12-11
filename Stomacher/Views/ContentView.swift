@@ -27,6 +27,10 @@ struct ContentView: View {
     @State private var showingDocumentBrowser = false
     @State private var showingImporter = false
     @State private var showingHelp = false
+    @AppStorage("tourShown") private var tourShown = false
+    @State private var tourStep: TourStep?
+    @State private var tourFrames: [TourStep: CGRect] = [:]
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var pendingExport: PendingExport?
     @State private var pendingOpenAction: PendingOpenAction?
     @State private var pendingNewBelt: Bool?
@@ -50,12 +54,15 @@ struct ContentView: View {
                 )
                 .navigationTitle("Bringeduk")
             }
+            .tourFrame(.sidebar, in: $tourFrames)
         } detail: {
             ZStack(alignment: .bottom) {
                 VStack(spacing: 0) {
                     PatternCanvasView(store: store)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .tourFrame(.canvas, in: $tourFrames)
                     StatusBar(store: store)
+                        .tourFrame(.statusBar, in: $tourFrames)
                 }
 
                 if store.document.isProtected, store.document.sewingProgress != nil {
@@ -147,6 +154,9 @@ struct ContentView: View {
                 }
             }
         }
+        .overlay {
+            TourOverlay(step: $tourStep, frames: tourOverlayFrames)
+        }
         .alert("Start nytt mønster?", isPresented: Binding(
             get: { pendingNewBelt != nil },
             set: { if !$0 { pendingNewBelt = nil } }
@@ -236,16 +246,23 @@ struct ContentView: View {
             ShareSheet(items: [file.url])
         }
         .fullScreenCover(isPresented: $showingHelp) {
-            HelpOverlayView()
+            HelpOverlayView(onStartTour: {
+                showingHelp = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { startTour() }
+            })
                 .presentationBackground(.clear)
         }
         .onAppear {
             syncReplaceColors()
             store.startAutosave()
             updateIdleTimer(for: scenePhase)
+            if !tourShown {
+                startTour()
+            }
             #if DEBUG
             // Brukes av screenshots.sh: -screenshotFile <sti> åpner et mønster, -screenshotZoom <tall> zoomer,
-            // -screenshotSidebar YES/NO viser eller skjuler sidepanelet, -screenshotHelp YES viser hjelpen.
+            // -screenshotSidebar YES/NO viser eller skjuler sidepanelet, -screenshotHelp YES viser hjelpen,
+            // -screenshotTour <0-4> viser et steg i gjennomgangen.
             let defaults = UserDefaults.standard
             if let path = defaults.string(forKey: "screenshotFile") {
                 openFile(at: URL(fileURLWithPath: path))
@@ -260,6 +277,10 @@ struct ContentView: View {
             }
             if UserDefaults.standard.bool(forKey: "screenshotHelp") {
                 showingHelp = true
+            }
+            if defaults.object(forKey: "screenshotTour") != nil {
+                startTour()
+                tourStep = TourStep(rawValue: defaults.integer(forKey: "screenshotTour"))
             }
             #endif
         }
@@ -283,6 +304,26 @@ struct ContentView: View {
         .onOpenURL { url in
             requestOpenFile(at: url)
         }
+    }
+
+    private func startTour() {
+        tourShown = true
+        // Sidepanelet må være synlig for å kunne utheves; på iPhone er det en egen visning og hoppes over i utsparingen.
+        if horizontalSizeClass == .regular {
+            columnVisibility = .all
+        }
+        withAnimation { tourStep = .sidebar }
+    }
+
+    /// Toppmenyen og ?-knappen har ingen visning å måle, så feltene regnes ut fra området over tegneflaten.
+    private var tourOverlayFrames: [TourStep: CGRect] {
+        var frames = tourFrames
+        if let canvas = tourFrames[.canvas] {
+            frames[.toolbar] = CGRect(x: canvas.minX, y: 0, width: canvas.width, height: canvas.minY)
+            // shortcut: verktøylinjeknapper rapporterer ikke plassering, så ? antas å ligge ytterst til høyre; flytt utsparingen hvis knappene byttes om.
+            frames[.help] = CGRect(x: canvas.maxX - 56, y: canvas.minY - 56, width: 44, height: 44)
+        }
+        return frames
     }
 
     private func startSewing(from startCorner: SewingStartCorner) {
@@ -452,6 +493,7 @@ struct ContentView: View {
 
 private struct HelpOverlayView: View {
     @Environment(\.dismiss) private var dismiss
+    var onStartTour: () -> Void
 
     var body: some View {
         ZStack {
@@ -487,6 +529,12 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "1.circle", title: "Lag eller åpne et mønster", text: "Trykk Ny for et tomt mønster, eller Åpne og velg et av Eksemplene nederst. Tegn med verktøyene i sidepanelet: Tegn, Fyll inn, Visk, Marker og resten.")
                             HelpItem(systemImage: "2.circle", title: "Beskytt og sy", text: "Når mønsteret er ferdig, slår du på Beskytt i sidepanelet. Da kan du ikke endre det ved et uhell, og seksjonen Sy dukker opp. Trykk Start, velg hjørnet du begynner i, og bruk Neste rute og Neste linje mens du broderer eller perler. Appen viser hvor du er og gråer ut det du har gjort, og husker fremdriften til neste gang.")
                             HelpItem(systemImage: "3.circle", title: "Skriv ut", text: "Trykk Eksporter profesjonell PDF under Utskrift for å få mønsteret på papir, med fargekart og symboler.")
+                            HelpParagraph("Første gang appen åpnes, viser en kort gjennomgang sidepanelet, toppmenyen, statuslinjen og tegneområdet.")
+                            Button {
+                                onStartTour()
+                            } label: {
+                                Label("Vis gjennomgangen igjen", systemImage: "play.circle")
+                            }
                         }
 
                         HelpSection(title: "Hva appen gjør") {

@@ -23,6 +23,7 @@
 		BB49884AC47DCED78B21EB91 /* Kryss og roser.stom in Resources */ = {isa = PBXBuildFile; fileRef = 4BBEDA6DD99AD6961CE2B7DC /* Kryss og roser.stom */; };
 		C5F44AA9A16AF32D37CB8D90 /* PatternCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E26F53636EC1A16683DBBF6 /* PatternCanvasView.swift */; };
 		CA4A5ADDAC60F1667A8DF559 /* PatternPDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB4BE746791E84EDBC4F5E9 /* PatternPDFExporter.swift */; };
+		D9BC02F2F9A0F9DE1543ACFA /* TourOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE2424BA7F3346D4BD7EC44 /* TourOverlay.swift */; };
 		E23D630E905B7E752F7346B2 /* Belteborde.stom in Resources */ = {isa = PBXBuildFile; fileRef = F42777719E6013B3F6E26FC3 /* Belteborde.stom */; };
 		E5FA3FD45B62D7EF92E0263A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9BA3692E7A35E522A2DDB254 /* PrivacyInfo.xcprivacy */; };
 		EE719F3F50F5B2C461FCA2C8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73CDFA37788ACA4C4F79E81C /* ContentView.swift */; };
@@ -43,6 +44,7 @@
 		52DAA1BFB8D2D28DD6218576 /* PencilDoubleTapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilDoubleTapView.swift; sourceTree = "<group>"; };
 		5E6B7DF463E86757C9F81455 /* PatternFileDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternFileDocument.swift; sourceTree = "<group>"; };
 		642D7F414541777718ABC938 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6AE2424BA7F3346D4BD7EC44 /* TourOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TourOverlay.swift; sourceTree = "<group>"; };
 		73CDFA37788ACA4C4F79E81C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		7FFAF84C5B8FBFDEFD27C73D /* Kors og rombe.stom */ = {isa = PBXFileReference; path = "Kors og rombe.stom"; sourceTree = "<group>"; };
 		9BA3692E7A35E522A2DDB254 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -100,6 +102,7 @@
 				4621BFE7120062A05A2F1376 /* DrawInputOverlay.swift */,
 				2E26F53636EC1A16683DBBF6 /* PatternCanvasView.swift */,
 				52DAA1BFB8D2D28DD6218576 /* PencilDoubleTapView.swift */,
+				6AE2424BA7F3346D4BD7EC44 /* TourOverlay.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -226,6 +229,7 @@
 				668845BD11DF8D0F7C946343 /* PatternStore.swift in Sources */,
 				4574EFFE0C7BFB4540D68913 /* PatternTechnique.swift in Sources */,
 				541C8F98452F5686F84181CB /* PencilDoubleTapView.swift in Sources */,
+				D9BC02F2F9A0F9DE1543ACFA /* TourOverlay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
