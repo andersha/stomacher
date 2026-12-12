@@ -44,6 +44,7 @@ SwiftUI-app for å tegne bringeduk-mønstre på et rutenett. Appen kjører på i
 - Lagre, Lagre som, Send til og Åpne `.stom`-filer (JSON), med dokumentliste og forhåndsvisning.
 - Filer lagres i appens iCloud Drive-mappe når iCloud er tilgjengelig, ellers lokalt i `Documents/Stomacher`.
 - Autosave hvert annet minutt og når appen går i bakgrunnen, ved ulagrede endringer: rett til mønsterets egen fil, eller til en ny fil med unikt navn etter tittelen hvis mønsteret ikke er lagret før. Autosave skriver aldri over en fil som inneholder et annet mønster (sjekkes på mønsterets id). Åpne viser filer fra både iCloud-mappen og de lokale mappene, også iCloud-filer som ikke er lastet ned ennå.
+- Quick Look: utvidelsene StomacherThumbnail (miniatyr) og StomacherPreview (forhåndsvisning) viser .stom-filer som mønster i Filer i stedet for tekst. De tegner med `PatternPDFExporter.drawPreview`.
 - Tester: `./build.sh test` kjører enhetstestene (StomacherTests) i iPad-simulatoren.
 - PDF-eksport med forside, fargekart, symbolforklaring, oversikt og sideinndelt mønsterrutenett.
 

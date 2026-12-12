@@ -10,26 +10,37 @@
 		049932F6D87001A8FBDEF44D /* DrawInputOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4621BFE7120062A05A2F1376 /* DrawInputOverlay.swift */; };
 		06E0B928120B466E57FBC442 /* Stjerne i korssting med skrå bunn.stom in Resources */ = {isa = PBXBuildFile; fileRef = 14331D6E20F1FB3E29CBEE67 /* Stjerne i korssting med skrå bunn.stom */; };
 		19324460D3F9760958B3DA50 /* Stjerneruter med skrå bunn.stom in Resources */ = {isa = PBXBuildFile; fileRef = F97817BAE9504A6C2BBF1754 /* Stjerneruter med skrå bunn.stom */; };
+		446E673948BDFDCFC4727519 /* PatternTechnique.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AF11CD06894E9AABACBC18 /* PatternTechnique.swift */; };
+		44CC619C84A49D3432356DC2 /* StomacherPreview.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 13E572500DADCA3386D18C77 /* StomacherPreview.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4574EFFE0C7BFB4540D68913 /* PatternTechnique.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AF11CD06894E9AABACBC18 /* PatternTechnique.swift */; };
 		541C8F98452F5686F84181CB /* PencilDoubleTapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52DAA1BFB8D2D28DD6218576 /* PencilDoubleTapView.swift */; };
 		5445D11F594230EE0BDCDA35 /* Belte til Stjerneruter.stom in Resources */ = {isa = PBXBuildFile; fileRef = C7A445CCFB303611CB2AEF61 /* Belte til Stjerneruter.stom */; };
 		668845BD11DF8D0F7C946343 /* PatternStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F370D9D00BE5093C10827A31 /* PatternStore.swift */; };
+		70708D2EFB2E3D1813A7D9F4 /* PatternTechnique.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AF11CD06894E9AABACBC18 /* PatternTechnique.swift */; };
+		71EC33FC29AD5186329BFE1D /* PatternDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */; };
 		871CB3F650312EEBB067550D /* Første bringeduk.stom in Resources */ = {isa = PBXBuildFile; fileRef = 0ED8AD30353211A0A314B0B0 /* Første bringeduk.stom */; };
 		8A33EF87372DD56CB4B54035 /* PatternDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */; };
+		8FE3DD906DDA2093D04E3344 /* PatternDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */; };
 		A438A3DCC93F11C337C01A9A /* Kors og rombe.stom in Resources */ = {isa = PBXBuildFile; fileRef = 7FFAF84C5B8FBFDEFD27C73D /* Kors og rombe.stom */; };
 		AF3BD1CB2E8BD50ADABAF2D8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 34A5BAB065F544F4DCC1D6A9 /* Assets.xcassets */; };
+		B0C2DC8E8CFE9E90AF849B47 /* StomacherThumbnail.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5193214E6B466D5225E5E78C /* StomacherThumbnail.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B197331974AE0CB4A4DCE95C /* PreviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB63EB55203165F6DF5A68B /* PreviewTests.swift */; };
 		B515B45702A586234E0EA9B6 /* AutosaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F749E25D93E9AFB820BCF7 /* AutosaveTests.swift */; };
 		B54B5F50AEFA9B3277C955A8 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD01A4055D53FD7358793C6 /* App.swift */; };
 		BA2B75491031CE30F025EE9D /* PatternFileDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B7DF463E86757C9F81455 /* PatternFileDocument.swift */; };
 		BB49884AC47DCED78B21EB91 /* Kryss og roser.stom in Resources */ = {isa = PBXBuildFile; fileRef = 4BBEDA6DD99AD6961CE2B7DC /* Kryss og roser.stom */; };
 		C5F44AA9A16AF32D37CB8D90 /* PatternCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E26F53636EC1A16683DBBF6 /* PatternCanvasView.swift */; };
 		CA4A5ADDAC60F1667A8DF559 /* PatternPDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB4BE746791E84EDBC4F5E9 /* PatternPDFExporter.swift */; };
+		D18F8967662A311D7386FEE7 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 170AF6B9970920307B158554 /* PreviewViewController.swift */; };
 		D9BC02F2F9A0F9DE1543ACFA /* TourOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE2424BA7F3346D4BD7EC44 /* TourOverlay.swift */; };
 		E23D630E905B7E752F7346B2 /* Belteborde.stom in Resources */ = {isa = PBXBuildFile; fileRef = F42777719E6013B3F6E26FC3 /* Belteborde.stom */; };
+		E4D5DD5E1657C9CDE1DA31FC /* PatternPDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB4BE746791E84EDBC4F5E9 /* PatternPDFExporter.swift */; };
 		E5FA3FD45B62D7EF92E0263A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9BA3692E7A35E522A2DDB254 /* PrivacyInfo.xcprivacy */; };
 		EE719F3F50F5B2C461FCA2C8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73CDFA37788ACA4C4F79E81C /* ContentView.swift */; };
 		F45A8BDBB1C02555DFE01506 /* PatternGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48E0EACBDAE287F1F8FC424 /* PatternGenerator.swift */; };
+		F56AFD495C3E643F93C52C10 /* PatternPDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB4BE746791E84EDBC4F5E9 /* PatternPDFExporter.swift */; };
 		F88A381E43802FFD4780D8B2 /* Åttebladrose.stom in Resources */ = {isa = PBXBuildFile; fileRef = C921372EFE54B24B5F23F526 /* Åttebladrose.stom */; };
+		FB48E19D9605291792E2E1AC /* ThumbnailProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B9CEB6B76C474B1CDB10CD9 /* ThumbnailProvider.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,31 +51,67 @@
 			remoteGlobalIDString = 5299E6D58583EA44B3A88CCB;
 			remoteInfo = Stomacher;
 		};
+		88E79F495CED85DDCC9B7CCA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB66B3CECA5C479B78B03CA5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A66A255F285B97EB6609C803;
+			remoteInfo = StomacherThumbnail;
+		};
+		A4356574C104BE716A12A19F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB66B3CECA5C479B78B03CA5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 08E2A84E4F4CAC4FDCDCDE0B;
+			remoteInfo = StomacherPreview;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7EE0B595635B88C18277FE58 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B0C2DC8E8CFE9E90AF849B47 /* StomacherThumbnail.appex in Embed Foundation Extensions */,
+				44CC619C84A49D3432356DC2 /* StomacherPreview.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0E402A5E9E94847A44C82F07 /* StomacherTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StomacherTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0ED8AD30353211A0A314B0B0 /* Første bringeduk.stom */ = {isa = PBXFileReference; path = "Første bringeduk.stom"; sourceTree = "<group>"; };
+		13E572500DADCA3386D18C77 /* StomacherPreview.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = StomacherPreview.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		14331D6E20F1FB3E29CBEE67 /* Stjerne i korssting med skrå bunn.stom */ = {isa = PBXFileReference; path = "Stjerne i korssting med skrå bunn.stom"; sourceTree = "<group>"; };
 		1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternDocument.swift; sourceTree = "<group>"; };
+		170AF6B9970920307B158554 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		1DD01A4055D53FD7358793C6 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		2E26F53636EC1A16683DBBF6 /* PatternCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternCanvasView.swift; sourceTree = "<group>"; };
 		34A5BAB065F544F4DCC1D6A9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		45DB7058E59C6D61AD670037 /* Stomacher.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Stomacher.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4621BFE7120062A05A2F1376 /* DrawInputOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawInputOverlay.swift; sourceTree = "<group>"; };
 		4BBEDA6DD99AD6961CE2B7DC /* Kryss og roser.stom */ = {isa = PBXFileReference; path = "Kryss og roser.stom"; sourceTree = "<group>"; };
+		5193214E6B466D5225E5E78C /* StomacherThumbnail.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = StomacherThumbnail.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		52DAA1BFB8D2D28DD6218576 /* PencilDoubleTapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilDoubleTapView.swift; sourceTree = "<group>"; };
+		5B9CEB6B76C474B1CDB10CD9 /* ThumbnailProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailProvider.swift; sourceTree = "<group>"; };
 		5E6B7DF463E86757C9F81455 /* PatternFileDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternFileDocument.swift; sourceTree = "<group>"; };
 		642D7F414541777718ABC938 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		6AE2424BA7F3346D4BD7EC44 /* TourOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TourOverlay.swift; sourceTree = "<group>"; };
 		73CDFA37788ACA4C4F79E81C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		7FFAF84C5B8FBFDEFD27C73D /* Kors og rombe.stom */ = {isa = PBXFileReference; path = "Kors og rombe.stom"; sourceTree = "<group>"; };
 		9BA3692E7A35E522A2DDB254 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9CB63EB55203165F6DF5A68B /* PreviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewTests.swift; sourceTree = "<group>"; };
+		A001BDE2FCFD70FE6EC0F789 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A45C23ED53CDCDFCB76A50D1 /* Stomacher.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Stomacher.entitlements; sourceTree = "<group>"; };
 		BAB4BE746791E84EDBC4F5E9 /* PatternPDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternPDFExporter.swift; sourceTree = "<group>"; };
 		C7A445CCFB303611CB2AEF61 /* Belte til Stjerneruter.stom */ = {isa = PBXFileReference; path = "Belte til Stjerneruter.stom"; sourceTree = "<group>"; };
 		C921372EFE54B24B5F23F526 /* Åttebladrose.stom */ = {isa = PBXFileReference; path = "Åttebladrose.stom"; sourceTree = "<group>"; };
 		D48E0EACBDAE287F1F8FC424 /* PatternGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternGenerator.swift; sourceTree = "<group>"; };
+		E3123DFD693C0359E1ECA695 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F0F749E25D93E9AFB820BCF7 /* AutosaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutosaveTests.swift; sourceTree = "<group>"; };
 		F370D9D00BE5093C10827A31 /* PatternStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternStore.swift; sourceTree = "<group>"; };
 		F42777719E6013B3F6E26FC3 /* Belteborde.stom */ = {isa = PBXFileReference; path = Belteborde.stom; sourceTree = "<group>"; };
@@ -81,10 +128,20 @@
 			path = Export;
 			sourceTree = "<group>";
 		};
+		1C1655E8D55D5724478F8B53 /* StomacherPreview */ = {
+			isa = PBXGroup;
+			children = (
+				A001BDE2FCFD70FE6EC0F789 /* Info.plist */,
+				170AF6B9970920307B158554 /* PreviewViewController.swift */,
+			);
+			path = StomacherPreview;
+			sourceTree = "<group>";
+		};
 		22A0D4E2688168952D96220B /* StomacherTests */ = {
 			isa = PBXGroup;
 			children = (
 				F0F749E25D93E9AFB820BCF7 /* AutosaveTests.swift */,
+				9CB63EB55203165F6DF5A68B /* PreviewTests.swift */,
 			);
 			path = StomacherTests;
 			sourceTree = "<group>";
@@ -128,11 +185,22 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		BB0DB7AD2EB370B445464956 /* StomacherThumbnail */ = {
+			isa = PBXGroup;
+			children = (
+				E3123DFD693C0359E1ECA695 /* Info.plist */,
+				5B9CEB6B76C474B1CDB10CD9 /* ThumbnailProvider.swift */,
+			);
+			path = StomacherThumbnail;
+			sourceTree = "<group>";
+		};
 		C1E1DA127B102C0A369B2A76 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				45DB7058E59C6D61AD670037 /* Stomacher.app */,
+				13E572500DADCA3386D18C77 /* StomacherPreview.appex */,
 				0E402A5E9E94847A44C82F07 /* StomacherTests.xctest */,
+				5193214E6B466D5225E5E78C /* StomacherThumbnail.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -141,7 +209,9 @@
 			isa = PBXGroup;
 			children = (
 				C7E3F45568B524A4121BF07B /* Stomacher */,
+				1C1655E8D55D5724478F8B53 /* StomacherPreview */,
 				22A0D4E2688168952D96220B /* StomacherTests */,
+				BB0DB7AD2EB370B445464956 /* StomacherThumbnail */,
 				C1E1DA127B102C0A369B2A76 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -165,6 +235,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		08E2A84E4F4CAC4FDCDCDE0B /* StomacherPreview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 74B37399523228901EE1AC2A /* Build configuration list for PBXNativeTarget "StomacherPreview" */;
+			buildPhases = (
+				4E4B7B2E14A09A23BC42AA98 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StomacherPreview;
+			packageProductDependencies = (
+			);
+			productName = StomacherPreview;
+			productReference = 13E572500DADCA3386D18C77 /* StomacherPreview.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		0A179632CBDC701C1A0B5683 /* StomacherTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8BA978351923B7E790A1EB71 /* Build configuration list for PBXNativeTarget "StomacherTests" */;
@@ -189,10 +276,13 @@
 			buildPhases = (
 				E1C748E42ADC9599696AA330 /* Sources */,
 				A553D4165F095A1245C07824 /* Resources */,
+				7EE0B595635B88C18277FE58 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E42C65F8D389395CC8306AFE /* PBXTargetDependency */,
+				D311E81C56D3797A63E3A179 /* PBXTargetDependency */,
 			);
 			name = Stomacher;
 			packageProductDependencies = (
@@ -200,6 +290,23 @@
 			productName = Stomacher;
 			productReference = 45DB7058E59C6D61AD670037 /* Stomacher.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A66A255F285B97EB6609C803 /* StomacherThumbnail */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 396EDBDCF3F4D611977BFD32 /* Build configuration list for PBXNativeTarget "StomacherThumbnail" */;
+			buildPhases = (
+				8E41C87F96C08A5F8FF6A413 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StomacherThumbnail;
+			packageProductDependencies = (
+			);
+			productName = StomacherThumbnail;
+			productReference = 5193214E6B466D5225E5E78C /* StomacherThumbnail.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -210,10 +317,16 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
+					08E2A84E4F4CAC4FDCDCDE0B = {
+						DevelopmentTeam = HM9572KML7;
+					};
 					0A179632CBDC701C1A0B5683 = {
 						DevelopmentTeam = HM9572KML7;
 					};
 					5299E6D58583EA44B3A88CCB = {
+						DevelopmentTeam = HM9572KML7;
+					};
+					A66A255F285B97EB6609C803 = {
 						DevelopmentTeam = HM9572KML7;
 					};
 				};
@@ -233,6 +346,8 @@
 			projectRoot = "";
 			targets = (
 				5299E6D58583EA44B3A88CCB /* Stomacher */,
+				A66A255F285B97EB6609C803 /* StomacherThumbnail */,
+				08E2A84E4F4CAC4FDCDCDE0B /* StomacherPreview */,
 				0A179632CBDC701C1A0B5683 /* StomacherTests */,
 			);
 		};
@@ -259,6 +374,28 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		4E4B7B2E14A09A23BC42AA98 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FE3DD906DDA2093D04E3344 /* PatternDocument.swift in Sources */,
+				E4D5DD5E1657C9CDE1DA31FC /* PatternPDFExporter.swift in Sources */,
+				446E673948BDFDCFC4727519 /* PatternTechnique.swift in Sources */,
+				D18F8967662A311D7386FEE7 /* PreviewViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E41C87F96C08A5F8FF6A413 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71EC33FC29AD5186329BFE1D /* PatternDocument.swift in Sources */,
+				F56AFD495C3E643F93C52C10 /* PatternPDFExporter.swift in Sources */,
+				70708D2EFB2E3D1813A7D9F4 /* PatternTechnique.swift in Sources */,
+				FB48E19D9605291792E2E1AC /* ThumbnailProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E1C748E42ADC9599696AA330 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -283,6 +420,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B515B45702A586234E0EA9B6 /* AutosaveTests.swift in Sources */,
+				B197331974AE0CB4A4DCE95C /* PreviewTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -294,9 +432,35 @@
 			target = 5299E6D58583EA44B3A88CCB /* Stomacher */;
 			targetProxy = 08C7915B124E81CAEA938F94 /* PBXContainerItemProxy */;
 		};
+		D311E81C56D3797A63E3A179 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 08E2A84E4F4CAC4FDCDCDE0B /* StomacherPreview */;
+			targetProxy = A4356574C104BE716A12A19F /* PBXContainerItemProxy */;
+		};
+		E42C65F8D389395CC8306AFE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A66A255F285B97EB6609C803 /* StomacherThumbnail */;
+			targetProxy = 88E79F495CED85DDCC9B7CCA /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		04C6EB45A488A6881D020B35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = StomacherThumbnail/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = no.abrahamsen.stomacher.thumbnail;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		2045BD46DF51F7FA24F35A46 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -428,6 +592,22 @@
 			};
 			name = Release;
 		};
+		89A8CBED717AECFAA4818E94 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = StomacherPreview/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = no.abrahamsen.stomacher.preview;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		A45DD76997D060D47DB22D1A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -496,14 +676,64 @@
 			};
 			name = Debug;
 		};
+		BC0497E942216CC41504BCE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = StomacherPreview/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = no.abrahamsen.stomacher.preview;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DDC01C9777FEE1F7797D52CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = StomacherThumbnail/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = no.abrahamsen.stomacher.thumbnail;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		396EDBDCF3F4D611977BFD32 /* Build configuration list for PBXNativeTarget "StomacherThumbnail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDC01C9777FEE1F7797D52CD /* Debug */,
+				04C6EB45A488A6881D020B35 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		71D193914C012EC533C7BCE0 /* Build configuration list for PBXProject "Stomacher" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A45DD76997D060D47DB22D1A /* Debug */,
 				739355A97C9867F4F62F897D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		74B37399523228901EE1AC2A /* Build configuration list for PBXNativeTarget "StomacherPreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				89A8CBED717AECFAA4818E94 /* Debug */,
+				BC0497E942216CC41504BCE2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

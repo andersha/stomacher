@@ -19,6 +19,31 @@ struct PatternPDFExporter {
         return url
     }
 
+    /// Tegner hele mønsteret skalert inn i `rect` på hvit bakgrunn, i gjeldende
+    /// UIKit-kontekst. Brukes av Quick Look-utvidelsene (miniatyr og forhåndsvisning i Filer).
+    func drawPreview(document: PatternDocument, in rect: CGRect) {
+        UIColor.white.setFill()
+        UIBezierPath(rect: rect).fill()
+        drawOverview(document: document, rect: rect)
+    }
+
+    /// Bilde av hele mønsteret, så stort som mulig innenfor `maximumSize` med mønsterets proporsjoner.
+    func previewImage(document: PatternDocument, maximumSize: CGSize) -> UIImage {
+        let size = Self.previewSize(document: document, fitting: maximumSize)
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            drawPreview(document: document, in: CGRect(origin: .zero, size: size))
+        }
+    }
+
+    static func previewSize(document: PatternDocument, fitting maximumSize: CGSize) -> CGSize {
+        let width = CGFloat(max(document.width, 1))
+        let height = CGFloat(max(document.height, 1))
+        let scale = min(maximumSize.width / width, maximumSize.height / height)
+        return CGSize(width: max(1, (width * scale).rounded()), height: max(1, (height * scale).rounded()))
+    }
+
     private func drawCover(document: PatternDocument, context: UIGraphicsPDFRendererContext) {
         context.beginPage()
 
