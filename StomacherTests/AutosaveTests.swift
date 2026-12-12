@@ -6,19 +6,30 @@ import XCTest
 final class AutosaveTests: XCTestCase {
     private var directory: URL!
 
+    private var externalDirectory: URL!
+    private var defaultsSuite: String!
+
     override func setUp() async throws {
         directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("AutosaveTests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        // Et sted utenfor appens mappe, som en mappe i Filer. Ikke under tmp, som appen ignorerer.
+        externalDirectory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Filer-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: externalDirectory, withIntermediateDirectories: true)
+        defaultsSuite = "AutosaveTests-\(UUID().uuidString)"
     }
 
     override func tearDown() async throws {
         try? FileManager.default.removeItem(at: directory)
+        try? FileManager.default.removeItem(at: externalDirectory)
+        UserDefaults.standard.removePersistentDomain(forName: defaultsSuite)
     }
 
     private func makeStore() -> PatternStore {
         let store = PatternStore()
         store.saveDirectoryOverride = directory
+        store.externalFileDefaults = UserDefaults(suiteName: defaultsSuite)!
         store.stopAutosave()
         return store
     }
@@ -123,5 +134,37 @@ final class AutosaveTests: XCTestCase {
 
         XCTAssertEqual(Set(files.map(\.displayName)), ["Lokal", "I skyen"])
         XCTAssertEqual(files.first { $0.displayName == "I skyen" }?.isDownloaded, false)
+    }
+
+    /// Et mønster åpnet fra et annet sted i Filer lagres tilbake dit, og skal
+    /// likevel vises under Åpne.
+    func testPatternOutsideAppFolderIsListedAfterOpeningAndSaving() throws {
+        let fileStore = makeStore()
+        fileStore.updateTitle("Delt bringeduk")
+        let url = externalDirectory.appendingPathComponent("Delt bringeduk.stom")
+        try fileStore.save(to: url)
+
+        let store = makeStore()
+        try store.load(url: url)
+        store.updateTitle("Delt bringeduk, sydd")
+        try store.save()
+
+        XCTAssertEqual(store.currentDocumentURL, url, "Lagre skal skrive tilbake dit filen lå")
+        let listed = try XCTUnwrap(makeStore().savedPatternFiles().first { $0.displayName == "Delt bringeduk" })
+        XCTAssertEqual(listed.location, externalDirectory.lastPathComponent)
+
+        store.forgetExternalFile(url)
+        XCTAssertFalse(makeStore().savedPatternFiles().contains { $0.displayName == "Delt bringeduk" })
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path), "Fjern fra listen skal ikke slette filen")
+    }
+
+    /// Filer i appens egen mappe skal ikke dukke opp to ganger.
+    func testPatternInAppFolderIsListedOnce() throws {
+        let mine = try writePattern(title: "Mitt", filename: "Mitt.stom")
+        let store = makeStore()
+        try store.load(url: mine.url)
+
+        XCTAssertEqual(store.savedPatternFiles().filter { $0.displayName == "Mitt" }.count, 1)
+        XCTAssertNil(store.savedPatternFiles().first?.location)
     }
 }

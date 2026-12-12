@@ -128,6 +128,11 @@ final class PatternStore: ObservableObject {
     private var autosaveTask: Task<Void, Never>?
     /// Brukes av testene for å lagre i en midlertidig mappe i stedet for iCloud/Documents.
     var saveDirectoryOverride: URL?
+    /// Her huskes filer utenfor appens mapper. Testene bruker en egen suite.
+    var externalFileDefaults = UserDefaults.standard
+    private static let externalFileBookmarksKey = "no.abrahamsen.stomacher.externalFileBookmarks"
+    // ponytail: inntil 30 filer utenfor appens mapper huskes; den eldste faller ut.
+    private static let maximumExternalFiles = 30
     private var selectionAnchor: GridCoordinate?
     private var interactionPreviousCoordinate: GridCoordinate?
     private var patternMoveSnapshot: PatternMoveSnapshot?
@@ -870,17 +875,7 @@ final class PatternStore: ObservableObject {
     /// (brukt av eldre versjoner og når iCloud er av), også filer som bare
     /// ligger i iCloud og ikke er lastet ned på enheten ennå.
     func savedPatternFiles() -> [SavedPatternFile] {
-        var directories: [URL] = []
-        if let saveDirectoryOverride {
-            directories = [saveDirectoryOverride]
-        } else {
-            if let cloud = try? defaultExportDirectory().url {
-                directories.append(cloud)
-            }
-            directories.append(documentsDirectory.appendingPathComponent("Stomacher", isDirectory: true))
-            directories.append(documentsDirectory)
-        }
-
+        let directories = savedPatternDirectories
         var seen = Set<String>()
         var files: [SavedPatternFile] = []
         for directory in directories where seen.insert(directory.standardizedFileURL.path).inserted {
@@ -905,7 +900,90 @@ final class PatternStore: ObservableObject {
             }
         }
 
+        var listedPaths = Set(files.map { $0.url.resolvingSymlinksInPath().path })
+        for url in externalFileURLs() where listedPaths.insert(url.resolvingSymlinksInPath().path).inserted {
+            let isAccessing = url.startAccessingSecurityScopedResource()
+            defer {
+                if isAccessing {
+                    url.stopAccessingSecurityScopedResource()
+                }
+            }
+            // ponytail: filer som ikke finnes nå (flyttet, slettet eller utilgjengelig) hoppes over, men glemmes ikke.
+            guard FileManager.default.fileExists(atPath: url.path) else { continue }
+            let modifiedAt = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+            files.append(SavedPatternFile(
+                url: url,
+                modifiedAt: modifiedAt,
+                isDownloaded: true,
+                location: url.deletingLastPathComponent().lastPathComponent
+            ))
+        }
+
         return files.sorted { $0.modifiedAt > $1.modifiedAt }
+    }
+
+    /// Mappene Åpne leser: iCloud-mappen og de lokale mappene (brukt av eldre
+    /// versjoner og når iCloud er av).
+    private var savedPatternDirectories: [URL] {
+        if let saveDirectoryOverride {
+            return [saveDirectoryOverride]
+        }
+
+        var directories: [URL] = []
+        if let cloud = try? defaultExportDirectory().url {
+            directories.append(cloud)
+        }
+        directories.append(documentsDirectory.appendingPathComponent("Stomacher", isDirectory: true))
+        directories.append(documentsDirectory)
+        return directories
+    }
+
+    /// Husker en fil som ligger utenfor appens mapper (f.eks. et sted i Filer),
+    /// så den vises under Åpne selv om Lagre skriver den tilbake dit den lå.
+    func rememberExternalFile(_ url: URL) {
+        let folder = url.deletingLastPathComponent().resolvingSymlinksInPath().path
+        let appFolders = savedPatternDirectories.map { $0.resolvingSymlinksInPath().path }
+        guard !appFolders.contains(folder),
+              !url.resolvingSymlinksInPath().path.hasPrefix(Bundle.main.bundleURL.resolvingSymlinksInPath().path),
+              !url.resolvingSymlinksInPath().path.hasPrefix(FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path) else {
+            return
+        }
+
+        let isAccessing = url.startAccessingSecurityScopedResource()
+        defer {
+            if isAccessing {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        guard let bookmark = try? url.bookmarkData() else {
+            logger.warning("Could not bookmark external file: \(url.path, privacy: .public)")
+            return
+        }
+
+        let path = url.resolvingSymlinksInPath().path
+        var bookmarks = storedExternalBookmarks().filter { resolveBookmark($0)?.resolvingSymlinksInPath().path != path }
+        bookmarks.insert(bookmark, at: 0)
+        externalFileDefaults.set(Array(bookmarks.prefix(Self.maximumExternalFiles)), forKey: Self.externalFileBookmarksKey)
+    }
+
+    /// Fjerner filen fra Åpne-listen. Selve filen røres ikke.
+    func forgetExternalFile(_ url: URL) {
+        let path = url.resolvingSymlinksInPath().path
+        let bookmarks = storedExternalBookmarks().filter { resolveBookmark($0)?.resolvingSymlinksInPath().path != path }
+        externalFileDefaults.set(bookmarks, forKey: Self.externalFileBookmarksKey)
+    }
+
+    private func externalFileURLs() -> [URL] {
+        storedExternalBookmarks().compactMap(resolveBookmark)
+    }
+
+    private func storedExternalBookmarks() -> [Data] {
+        externalFileDefaults.array(forKey: Self.externalFileBookmarksKey) as? [Data] ?? []
+    }
+
+    private func resolveBookmark(_ bookmark: Data) -> URL? {
+        var isStale = false
+        return try? URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &isStale)
     }
 
     func startAutosave() {
@@ -942,6 +1020,7 @@ final class PatternStore: ObservableObject {
         selection.removeAll()
         clipboard.removeAll()
         currentDocumentURL = url
+        rememberExternalFile(url)
         statusMessage = "Åpnet \(document.title)"
         hasUnsavedChanges = false
         resetHistory()
@@ -1065,6 +1144,7 @@ final class PatternStore: ObservableObject {
     func markSaved(to url: URL? = nil, message: String? = nil) {
         if let url {
             currentDocumentURL = url
+            rememberExternalFile(url)
             statusMessage = message ?? Self.savedMessage(for: url)
         } else {
             statusMessage = message ?? "Lagret"
@@ -1634,6 +1714,8 @@ struct SavedPatternFile: Identifiable {
     let modifiedAt: Date
     /// Usann for filer som bare ligger i iCloud; nedlasting startes når listen leses.
     let isDownloaded: Bool
+    /// Mappenavnet for filer utenfor appens mapper (f.eks. i Filer); nil for appens egne.
+    var location: String? = nil
 
     var displayName: String {
         url.deletingPathExtension().lastPathComponent

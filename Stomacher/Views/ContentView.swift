@@ -548,7 +548,7 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil 30 steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
                             HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Velg Ny bringeduk for et tomt mønster, eller Nytt belte med samme farger for et langt, smalt rutenett (400 × 20) med samme palett og teknikk som mønsteret du står i. Utklippstavlen beholdes ved nytt belte: kopier et motiv fra bringeduken først, lag beltet, og lim inn. Bruk så Fliselegg for å gjenta motivet langs beltet. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
                             HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt og når du går ut av appen: til mønsterets egen fil, eller til en ny fil med mønsterets navn hvis det ikke er lagret før. Autolagring skriver aldri over et annet mønster.")
-                            HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Sveip til venstre på et mønster for å slette det. Fra annet sted åpner en .stom-fil via filvelgeren.")
+                            HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Mønstre du har åpnet eller lagret et annet sted i Filer, vises også, med mappenavnet; Lagre skriver dem tilbake dit de ligger. Sveip til venstre for å slette et mønster i appen, eller fjerne et mønster fra et annet sted fra listen (filen beholdes). Fra annet sted åpner en .stom-fil via filvelgeren.")
                             HelpItem(systemImage: "sparkles", title: "Eksempler", text: "Nederst i Åpne ligger ferdige eksempelmønstre: Første bringeduk (lite og enkelt), to bringeduker med skrå bunn (formet med Ytterkant og Skjul ubrukt område, så hjørnene som skjules av bunaden står tomme), et belte som matcher den ene, Åttebladrose, Kryss og roser, Belteborde og Kors og rombe i korssting. Et eksempel åpnes som et nytt, ulagret mønster som du kan endre fritt. Trykk Lagre for å beholde din versjon; originalen endres aldri.")
                         }
 
@@ -2337,6 +2337,10 @@ private struct PatternThumbnail: View {
 
     private func load() async {
         let decoded: PatternDocument? = await Task.detached(priority: .utility) {
+            let isAccessing = url.startAccessingSecurityScopedResource()
+            defer {
+                if isAccessing { url.stopAccessingSecurityScopedResource() }
+            }
             guard let data = try? Data(contentsOf: url) else { return nil }
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
@@ -2378,7 +2382,11 @@ private struct DocumentListView: View {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(file.displayName)
                                         .foregroundStyle(.primary)
-                                    if file.isDownloaded {
+                                    if let location = file.location {
+                                        Text("I mappen «\(location)» i Filer")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    } else if file.isDownloaded {
                                         Text(file.modifiedAt, style: .relative)
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
@@ -2396,7 +2404,14 @@ private struct DocumentListView: View {
                         }
                         .disabled(!file.isDownloaded)
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            if file.isDownloaded {
+                            if file.location != nil {
+                                Button {
+                                    store.forgetExternalFile(file.url)
+                                    loadFiles()
+                                } label: {
+                                    Label("Fjern fra listen", systemImage: "eye.slash")
+                                }
+                            } else if file.isDownloaded {
                                 Button(role: .destructive) {
                                     pendingDelete = file
                                 } label: {
