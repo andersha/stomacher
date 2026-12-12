@@ -18,6 +18,7 @@
 		8A33EF87372DD56CB4B54035 /* PatternDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */; };
 		A438A3DCC93F11C337C01A9A /* Kors og rombe.stom in Resources */ = {isa = PBXBuildFile; fileRef = 7FFAF84C5B8FBFDEFD27C73D /* Kors og rombe.stom */; };
 		AF3BD1CB2E8BD50ADABAF2D8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 34A5BAB065F544F4DCC1D6A9 /* Assets.xcassets */; };
+		B515B45702A586234E0EA9B6 /* AutosaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F749E25D93E9AFB820BCF7 /* AutosaveTests.swift */; };
 		B54B5F50AEFA9B3277C955A8 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD01A4055D53FD7358793C6 /* App.swift */; };
 		BA2B75491031CE30F025EE9D /* PatternFileDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B7DF463E86757C9F81455 /* PatternFileDocument.swift */; };
 		BB49884AC47DCED78B21EB91 /* Kryss og roser.stom in Resources */ = {isa = PBXBuildFile; fileRef = 4BBEDA6DD99AD6961CE2B7DC /* Kryss og roser.stom */; };
@@ -31,7 +32,18 @@
 		F88A381E43802FFD4780D8B2 /* Åttebladrose.stom in Resources */ = {isa = PBXBuildFile; fileRef = C921372EFE54B24B5F23F526 /* Åttebladrose.stom */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		08C7915B124E81CAEA938F94 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB66B3CECA5C479B78B03CA5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5299E6D58583EA44B3A88CCB;
+			remoteInfo = Stomacher;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0E402A5E9E94847A44C82F07 /* StomacherTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StomacherTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0ED8AD30353211A0A314B0B0 /* Første bringeduk.stom */ = {isa = PBXFileReference; path = "Første bringeduk.stom"; sourceTree = "<group>"; };
 		14331D6E20F1FB3E29CBEE67 /* Stjerne i korssting med skrå bunn.stom */ = {isa = PBXFileReference; path = "Stjerne i korssting med skrå bunn.stom"; sourceTree = "<group>"; };
 		1512F61C7C4DFCE01ECFFFFE /* PatternDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternDocument.swift; sourceTree = "<group>"; };
@@ -53,6 +65,7 @@
 		C7A445CCFB303611CB2AEF61 /* Belte til Stjerneruter.stom */ = {isa = PBXFileReference; path = "Belte til Stjerneruter.stom"; sourceTree = "<group>"; };
 		C921372EFE54B24B5F23F526 /* Åttebladrose.stom */ = {isa = PBXFileReference; path = "Åttebladrose.stom"; sourceTree = "<group>"; };
 		D48E0EACBDAE287F1F8FC424 /* PatternGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternGenerator.swift; sourceTree = "<group>"; };
+		F0F749E25D93E9AFB820BCF7 /* AutosaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutosaveTests.swift; sourceTree = "<group>"; };
 		F370D9D00BE5093C10827A31 /* PatternStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternStore.swift; sourceTree = "<group>"; };
 		F42777719E6013B3F6E26FC3 /* Belteborde.stom */ = {isa = PBXFileReference; path = Belteborde.stom; sourceTree = "<group>"; };
 		F8AF11CD06894E9AABACBC18 /* PatternTechnique.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternTechnique.swift; sourceTree = "<group>"; };
@@ -66,6 +79,14 @@
 				BAB4BE746791E84EDBC4F5E9 /* PatternPDFExporter.swift */,
 			);
 			path = Export;
+			sourceTree = "<group>";
+		};
+		22A0D4E2688168952D96220B /* StomacherTests */ = {
+			isa = PBXGroup;
+			children = (
+				F0F749E25D93E9AFB820BCF7 /* AutosaveTests.swift */,
+			);
+			path = StomacherTests;
 			sourceTree = "<group>";
 		};
 		7C9C03CFA1E5B3A943C69469 /* Examples */ = {
@@ -111,6 +132,7 @@
 			isa = PBXGroup;
 			children = (
 				45DB7058E59C6D61AD670037 /* Stomacher.app */,
+				0E402A5E9E94847A44C82F07 /* StomacherTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -119,6 +141,7 @@
 			isa = PBXGroup;
 			children = (
 				C7E3F45568B524A4121BF07B /* Stomacher */,
+				22A0D4E2688168952D96220B /* StomacherTests */,
 				C1E1DA127B102C0A369B2A76 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -142,6 +165,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0A179632CBDC701C1A0B5683 /* StomacherTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8BA978351923B7E790A1EB71 /* Build configuration list for PBXNativeTarget "StomacherTests" */;
+			buildPhases = (
+				F5364085572D39DB41A3A7E6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				508AC5A55E755DB73486E0D7 /* PBXTargetDependency */,
+			);
+			name = StomacherTests;
+			packageProductDependencies = (
+			);
+			productName = StomacherTests;
+			productReference = 0E402A5E9E94847A44C82F07 /* StomacherTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		5299E6D58583EA44B3A88CCB /* Stomacher */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = EF70E9207C95F3A5B993E9FB /* Build configuration list for PBXNativeTarget "Stomacher" */;
@@ -169,6 +210,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
+					0A179632CBDC701C1A0B5683 = {
+						DevelopmentTeam = HM9572KML7;
+					};
 					5299E6D58583EA44B3A88CCB = {
 						DevelopmentTeam = HM9572KML7;
 					};
@@ -189,6 +233,7 @@
 			projectRoot = "";
 			targets = (
 				5299E6D58583EA44B3A88CCB /* Stomacher */,
+				0A179632CBDC701C1A0B5683 /* StomacherTests */,
 			);
 		};
 /* End PBXProject section */
@@ -233,7 +278,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F5364085572D39DB41A3A7E6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B515B45702A586234E0EA9B6 /* AutosaveTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		508AC5A55E755DB73486E0D7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5299E6D58583EA44B3A88CCB /* Stomacher */;
+			targetProxy = 08C7915B124E81CAEA938F94 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2045BD46DF51F7FA24F35A46 /* Debug */ = {
@@ -251,6 +312,23 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		41D97835EC7A975F13FDAC4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = no.abrahamsen.stomacher.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Stomacher.app/Stomacher";
 			};
 			name = Debug;
 		};
@@ -333,6 +411,23 @@
 			};
 			name = Release;
 		};
+		77FA244DDFCE47DF9D523636 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = no.abrahamsen.stomacher.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Stomacher.app/Stomacher";
+			};
+			name = Release;
+		};
 		A45DD76997D060D47DB22D1A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -409,6 +504,15 @@
 			buildConfigurations = (
 				A45DD76997D060D47DB22D1A /* Debug */,
 				739355A97C9867F4F62F897D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8BA978351923B7E790A1EB71 /* Build configuration list for PBXNativeTarget "StomacherTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41D97835EC7A975F13FDAC4A /* Debug */,
+				77FA244DDFCE47DF9D523636 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

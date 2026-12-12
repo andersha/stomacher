@@ -126,6 +126,8 @@ final class PatternStore: ObservableObject {
     private static let autolockEnabledKey = "no.abrahamsen.stomacher.isAutolockEnabled"
     private let customPalettesKey = "no.abrahamsen.stomacher.customPalettes"
     private var autosaveTask: Task<Void, Never>?
+    /// Brukes av testene for å lagre i en midlertidig mappe i stedet for iCloud/Documents.
+    var saveDirectoryOverride: URL?
     private var selectionAnchor: GridCoordinate?
     private var interactionPreviousCoordinate: GridCoordinate?
     private var patternMoveSnapshot: PatternMoveSnapshot?
@@ -788,7 +790,7 @@ final class PatternStore: ObservableObject {
     }
 
     func save() throws {
-        if let currentDocumentURL {
+        if let currentDocumentURL, fileMayBeOverwritten(at: currentDocumentURL) {
             try save(to: currentDocumentURL)
         } else {
             try saveToDefaultLocation()
@@ -818,12 +820,15 @@ final class PatternStore: ObservableObject {
         return url
     }
 
-    /// Lagrer rett til dokumentets fil når det har et lagringssted. Ellers
-    /// skrives en sikkerhetskopi til `autosave.stom`.
+    /// Lagrer rett til dokumentets fil når det har et lagringssted. Et mønster
+    /// som ikke er lagret før, får sin egen nye fil (unikt navn etter tittelen)
+    /// og lagres videre der. Autosave skriver aldri over en fil som tilhører et
+    /// annet mønster: er filen et annet mønster (annen id) eller ulesbar, lages
+    /// en ny fil i stedet.
     func autosaveIfNeeded() throws {
         guard hasUnsavedChanges else { return }
 
-        if let currentDocumentURL {
+        if let currentDocumentURL, fileMayBeOverwritten(at: currentDocumentURL) {
             logger.info("Autosaving to document: \(currentDocumentURL.path, privacy: .public)")
             try writeDocument(to: currentDocumentURL)
             markSaved(message: "Autosave lagret")
@@ -831,10 +836,76 @@ final class PatternStore: ObservableObject {
         }
 
         let directory = try defaultExportDirectory().url
-        let url = directory.appendingPathComponent("autosave.stom")
-        logger.info("Writing autosave copy to: \(url.path, privacy: .public)")
+        let url = uniqueFileURL(in: directory, filename: document.title.stomFileName)
+        logger.info("Autosaving new pattern to its own file: \(url.path, privacy: .public)")
         try writeDocument(to: url)
-        statusMessage = "Autosave lagret"
+        markSaved(to: url, message: "Autosave lagret som «\(url.deletingPathExtension().lastPathComponent)»")
+    }
+
+    /// Sann bare når filen ikke finnes ennå, eller inneholder dette mønsteret (samme id).
+    /// Slik kan lagring aldri skrive over et annet mønster, f.eks. den gamle
+    /// felles `autosave.stom` fra tidligere versjoner.
+    func fileMayBeOverwritten(at url: URL) -> Bool {
+        let isAccessing = url.startAccessingSecurityScopedResource()
+        defer {
+            if isAccessing {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+
+        guard FileManager.default.fileExists(atPath: url.path) else { return true }
+        guard let data = try? Data(contentsOf: url),
+              let existing = try? decoder.decode(StoredDocumentID.self, from: data) else {
+            logger.warning("Will not overwrite unreadable file: \(url.path, privacy: .public)")
+            return false
+        }
+        if existing.id != document.id {
+            logger.warning("Will not overwrite another pattern: \(url.path, privacy: .public)")
+            return false
+        }
+        return true
+    }
+
+    /// Alle lagrede mønstre, nyeste først: iCloud-mappen og de lokale mappene
+    /// (brukt av eldre versjoner og når iCloud er av), også filer som bare
+    /// ligger i iCloud og ikke er lastet ned på enheten ennå.
+    func savedPatternFiles() -> [SavedPatternFile] {
+        var directories: [URL] = []
+        if let saveDirectoryOverride {
+            directories = [saveDirectoryOverride]
+        } else {
+            if let cloud = try? defaultExportDirectory().url {
+                directories.append(cloud)
+            }
+            directories.append(documentsDirectory.appendingPathComponent("Stomacher", isDirectory: true))
+            directories.append(documentsDirectory)
+        }
+
+        var seen = Set<String>()
+        var files: [SavedPatternFile] = []
+        for directory in directories where seen.insert(directory.standardizedFileURL.path).inserted {
+            let urls = (try? FileManager.default.contentsOfDirectory(
+                at: directory,
+                includingPropertiesForKeys: [.contentModificationDateKey]
+            )) ?? []
+
+            for url in urls {
+                let name = url.lastPathComponent
+                let modifiedAt = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+
+                if url.pathExtension == "stom", !name.hasPrefix(".") {
+                    files.append(SavedPatternFile(url: url, modifiedAt: modifiedAt, isDownloaded: true))
+                } else if name.hasPrefix("."), name.hasSuffix(".stom.icloud") {
+                    // iCloud-plassholder (.Navn.stom.icloud): filen finnes, men er ikke lastet ned.
+                    let realName = String(name.dropFirst().dropLast(".icloud".count))
+                    let realURL = directory.appendingPathComponent(realName)
+                    try? FileManager.default.startDownloadingUbiquitousItem(at: realURL)
+                    files.append(SavedPatternFile(url: realURL, modifiedAt: modifiedAt, isDownloaded: false))
+                }
+            }
+        }
+
+        return files.sorted { $0.modifiedAt > $1.modifiedAt }
     }
 
     func startAutosave() {
@@ -1441,6 +1512,10 @@ final class PatternStore: ObservableObject {
     }
 
     private func defaultExportDirectory() throws -> PreparedDirectory {
+        if let saveDirectoryOverride {
+            return try prepareDirectory(at: saveDirectoryOverride)
+        }
+
         if let containerURL = FileManager.default.url(forUbiquityContainerIdentifier: nil) {
             logger.info("iCloud container URL: \(containerURL.path, privacy: .public)")
             let dir = try prepareDirectory(at: containerURL.appendingPathComponent("Documents", isDirectory: true))
@@ -1546,4 +1621,21 @@ private struct PatternHistorySnapshot {
 private struct PreparedDirectory {
     var url: URL
     var wasCreated: Bool
+}
+
+/// Leser bare id-en, for å sjekke hvilket mønster en fil inneholder.
+private struct StoredDocumentID: Decodable {
+    var id: UUID
+}
+
+struct SavedPatternFile: Identifiable {
+    var id: URL { url }
+    let url: URL
+    let modifiedAt: Date
+    /// Usann for filer som bare ligger i iCloud; nedlasting startes når listen leses.
+    let isDownloaded: Bool
+
+    var displayName: String {
+        url.deletingPathExtension().lastPathComponent
+    }
 }

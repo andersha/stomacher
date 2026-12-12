@@ -3,6 +3,7 @@
 #
 # Bruk: ./build.sh          sjekk-bygg for iOS uten signering (ingen simulator trengs)
 #       ./build.sh sim      bygg, installer og start appen i simulatoren
+#       ./build.sh test     kjør enhetstestene (StomacherTests) i iPad-simulatoren
 #
 # SIM_DEVICE=<UDID> velger simulator (xcrun simctl list devices); standard er første tilgjengelige iPad.
 set -euo pipefail
@@ -45,7 +46,16 @@ case "${1:-check}" in
     xcrun simctl io "$SIM_DEVICE" screenshot "$OUT/simulator.png" >/dev/null
     echo "Skjermbilde: $OUT/simulator.png"
     ;;
+  test)
+    SIM_DEVICE="${SIM_DEVICE:-$(xcrun simctl list devices available | grep -m1 'iPad' | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}')}"
+    [ -n "$SIM_DEVICE" ] || { echo "Fant ingen iPad-simulator. Sett SIM_DEVICE."; exit 1; }
+    step "Kjører enhetstester i simulator: $SIM_DEVICE"
+    xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
+      -destination "platform=iOS Simulator,id=$SIM_DEVICE" \
+      -derivedDataPath "$OUT/test" -quiet test
+    echo "Testene besto."
+    ;;
   *)
-    echo "Ukjent valg: $1 (bruk: ./build.sh [check|sim])"; exit 1
+    echo "Ukjent valg: $1 (bruk: ./build.sh [check|sim|test])"; exit 1
     ;;
 esac

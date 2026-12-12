@@ -547,7 +547,7 @@ private struct HelpOverlayView: View {
                             HelpItem(systemImage: "xmark.circle", title: "Fjern markering", text: "Vises ved siden av zoom når noe er markert. Tømmer markeringen uten å endre rutene i mønsteret.")
                             HelpItem(systemImage: "arrow.uturn.backward", title: "Angre og gjør om", text: "Angre de siste mønsterendringene og gjør dem om igjen. Appen husker inntil 30 steg; et tegnestrøk, en flytting eller en Fyll inn-handling teller som ett steg.")
                             HelpItem(systemImage: "doc.badge.plus", title: "Ny", text: "Velg Ny bringeduk for et tomt mønster, eller Nytt belte med samme farger for et langt, smalt rutenett (400 × 20) med samme palett og teknikk som mønsteret du står i. Utklippstavlen beholdes ved nytt belte: kopier et motiv fra bringeduken først, lag beltet, og lim inn. Bruk så Fliselegg for å gjenta motivet langs beltet. Hvis gjeldende mønster har ulagrede endringer, blir du bedt om å bekrefte først.")
-                            HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt og når du går ut av appen: til filen hvis mønsteret er lagret før, ellers som en sikkerhetskopi (autosave.stom).")
+                            HelpItem(systemImage: "square.and.arrow.down", title: "Lagre", text: "Lagrer til valgt .stom-fil. Menyen inneholder også Lagre som for ny plassering og Send til for deling. Ulagrede endringer lagres automatisk hvert annet minutt og når du går ut av appen: til mønsterets egen fil, eller til en ny fil med mønsterets navn hvis det ikke er lagret før. Autolagring skriver aldri over et annet mønster.")
                             HelpItem(systemImage: "folder", title: "Åpne", text: "Viser lagrede mønstre med forhåndsvisning. Sveip til venstre på et mønster for å slette det. Fra annet sted åpner en .stom-fil via filvelgeren.")
                             HelpItem(systemImage: "sparkles", title: "Eksempler", text: "Nederst i Åpne ligger ferdige eksempelmønstre: Første bringeduk (lite og enkelt), to bringeduker med skrå bunn (formet med Ytterkant og Skjul ubrukt område, så hjørnene som skjules av bunaden står tomme), et belte som matcher den ene, Åttebladrose, Kryss og roser, Belteborde og Kors og rombe i korssting. Et eksempel åpnes som et nytt, ulagret mønster som du kan endre fritt. Trykk Lagre for å beholde din versjon; originalen endres aldri.")
                         }
@@ -2350,16 +2350,6 @@ private struct PatternThumbnail: View {
     }
 }
 
-private struct DocumentListItem: Identifiable {
-    let id = UUID()
-    let url: URL
-    let modifiedAt: Date
-
-    var displayName: String {
-        url.deletingPathExtension().lastPathComponent
-    }
-}
-
 private struct DocumentListView: View {
     @ObservedObject var store: PatternStore
     var onOpenFile: (URL) -> Void
@@ -2367,8 +2357,8 @@ private struct DocumentListView: View {
     var onOpenFromOtherLocation: () -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var files: [DocumentListItem] = []
-    @State private var pendingDelete: DocumentListItem?
+    @State private var files: [SavedPatternFile] = []
+    @State private var pendingDelete: SavedPatternFile?
     private let refreshTimer = Timer.publish(every: 5, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -2388,19 +2378,30 @@ private struct DocumentListView: View {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(file.displayName)
                                         .foregroundStyle(.primary)
-                                    Text(file.modifiedAt, style: .relative)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                    if file.isDownloaded {
+                                        Text(file.modifiedAt, style: .relative)
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    } else {
+                                        Text("Lastes ned fra iCloud …")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                                 Spacer(minLength: 0)
-                                PatternThumbnail(url: file.url)
+                                if file.isDownloaded {
+                                    PatternThumbnail(url: file.url)
+                                }
                             }
                         }
+                        .disabled(!file.isDownloaded)
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) {
-                                pendingDelete = file
-                            } label: {
-                                Label("Slett", systemImage: "trash")
+                            if file.isDownloaded {
+                                Button(role: .destructive) {
+                                    pendingDelete = file
+                                } label: {
+                                    Label("Slett", systemImage: "trash")
+                                }
                             }
                         }
                     }
@@ -2461,11 +2462,11 @@ private struct DocumentListView: View {
         }
     }
 
-    private func openFile(_ file: DocumentListItem) {
+    private func openFile(_ file: SavedPatternFile) {
         onOpenFile(file.url)
     }
 
-    private func deleteFile(_ file: DocumentListItem) {
+    private func deleteFile(_ file: SavedPatternFile) {
         do {
             try FileManager.default.removeItem(at: file.url)
             files.removeAll { $0.id == file.id }
@@ -2475,19 +2476,7 @@ private struct DocumentListView: View {
     }
 
     private func loadFiles() {
-        guard let dir = store.containerDocumentsURL else { files = []; return }
-        let urls = (try? FileManager.default.contentsOfDirectory(
-            at: dir,
-            includingPropertiesForKeys: [.contentModificationDateKey],
-            options: .skipsHiddenFiles
-        )) ?? []
-        files = urls
-            .filter { $0.pathExtension == "stom" }
-            .map { url in
-                let modified = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
-                return DocumentListItem(url: url, modifiedAt: modified)
-            }
-            .sorted { $0.modifiedAt > $1.modifiedAt }
+        files = store.savedPatternFiles()
     }
 }
 
